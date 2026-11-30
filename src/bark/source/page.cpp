@@ -8,7 +8,7 @@ extern "C" const Op1fCard op1f_card_bark OP1F_NAMED("op1f_card_bark");
 
 namespace {
 EngineTurns turns{};
-const char* const contactNames[]={"tine hammer","reed hammer","sticky pad","string hammer","felt","rubber","wood"};
+const char* const contactNames[]={"tine hammer","reed hammer","sticky pad","string hammer","felt","spring steel","wood"};
 unsigned materialClicks[8],usedMaterialClicks[8],cardUntil;
 void* tip[4][2][4];
 void* materialIcons[4];

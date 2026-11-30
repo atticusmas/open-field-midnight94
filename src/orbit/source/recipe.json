@@ -1,0 +1,94 @@
+{
+  "about": "Three moving stereo taps with independently shaped motion and wet tone.",
+  "name": "orbit",
+  "version": 4,
+  "interface": 1,
+  "build": "orbit_v4",
+  "sources": [
+    "examples/orbit/orbit.cpp",
+    "examples/orbit/card.s",
+    "examples/orbit/pictures.s"
+  ],
+  "pictures": [
+    {
+      "name": "orbit_off.svg",
+      "file": "examples/orbit/orbit_stock.svg.make"
+    },
+    {
+      "name": "orbit.svg",
+      "file": "examples/orbit/orbit.svg"
+    }
+  ],
+  "card": {
+    "level": 10,
+    "frame": "orbit_frame",
+    "pick": null,
+    "input": "orbit_input",
+    "pictures": true,
+    "folders": [],
+    "asks": [
+      {
+        "kind": "effect",
+        "name": "orbit",
+        "rides": "delay",
+        "mono": false,
+        "tails": false,
+        "wagons": true,
+        "cycles": 56000,
+        "state_bytes": 8268,
+        "state_align": 4,
+        "process": "orbit_process",
+        "reset": "orbit_reset",
+        "shown": "orbit_shown",
+        "params": [
+          {
+            "name": "speed",
+            "low": 0,
+            "high": 32767,
+            "start": 4700
+          },
+          {
+            "name": "drift",
+            "low": 0,
+            "high": 32767,
+            "start": 17000
+          },
+          {
+            "name": "space",
+            "low": 0,
+            "high": 32767,
+            "start": 26600
+          },
+          {
+            "name": "mix",
+            "low": 0,
+            "high": 32767,
+            "start": 9600
+          }
+        ]
+      },
+      {
+        "kind": "keeps",
+        "name": "settings",
+        "changed": "orbit_changed",
+        "keys": [
+          {
+            "name": "orbit_motion",
+            "files": [
+              "synth",
+              "drum",
+              "master"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null,
+  "works_with": [],
+  "serves": [],
+  "exports": []
+}

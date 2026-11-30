@@ -1,9 +1,9 @@
 {
   "about": "Ampig stereo amplifier with stronger Drive and Sag and a supply-collapse range",
   "name": "ampig",
-  "version": 11,
+  "version": 12,
   "interface": 1,
-  "build": "ampig_v11",
+  "build": "ampig_v12",
   "sources": [
     "examples/ampig/audio.cpp",
     "examples/ampig/state.cpp",

@@ -1,0 +1,143 @@
+{
+  "about": "Original two-oscillator or three-saw virtual analog, with resonant filter and reactive virus dish.",
+  "name": "virus",
+  "version": 6,
+  "interface": 1,
+  "build": "virus_v5",
+  "sources": [
+    "examples/virus/virus.cpp",
+    "examples/virus/card.s",
+    "examples/virus/pictures.s"
+  ],
+  "pictures": [
+    {
+      "name": "virus.svg",
+      "file": "examples/virus/virus.svg"
+    }
+  ],
+  "card": {
+    "level": 10,
+    "frame": "virus_frame",
+    "pick": null,
+    "input": "virus_input",
+    "pictures": true,
+    "folders": [],
+    "asks": [
+      {
+        "kind": "engine",
+        "name": "virus",
+        "stereo": false,
+        "cycles": 40000,
+        "voice_bytes": 144,
+        "voice_align": 4,
+        "render": "virus_render",
+        "reset": null,
+        "shown": "virus_shown",
+        "params": [
+          {
+            "name": "shape",
+            "low": 0,
+            "high": 32767,
+            "start": 17100
+          },
+          {
+            "name": "spread",
+            "low": 0,
+            "high": 32767,
+            "start": 10200
+          },
+          {
+            "name": "cutoff",
+            "low": 0,
+            "high": 32767,
+            "start": 23300
+          },
+          {
+            "name": "drive",
+            "low": 0,
+            "high": 32767,
+            "start": 11100
+          },
+          {
+            "name": "contour",
+            "low": 0,
+            "high": 32767,
+            "start": 0
+          },
+          {
+            "name": "sub",
+            "low": 0,
+            "high": 32767,
+            "start": 6800
+          },
+          {
+            "name": "resonance",
+            "low": 0,
+            "high": 32767,
+            "start": 6500
+          },
+          {
+            "name": "filter env",
+            "low": -16384,
+            "high": 16383,
+            "start": 3800
+          }
+        ],
+        "sounds": [
+          {
+            "name": "dark virus",
+            "file": "presets/dark virus.json"
+          },
+          {
+            "name": "hollow spores",
+            "file": "presets/hollow spores.json"
+          },
+          {
+            "name": "slow colony",
+            "file": "presets/slow colony.json"
+          },
+          {
+            "name": "sterile acid",
+            "file": "presets/sterile acid.json"
+          },
+          {
+            "name": "soft membrane",
+            "file": "presets/soft membrane.json"
+          },
+          {
+            "name": "warm plate",
+            "file": "presets/warm plate.json"
+          },
+          {
+            "name": "filtered agar",
+            "file": "presets/filtered agar.json"
+          },
+          {
+            "name": "glass incubator",
+            "file": "presets/glass incubator.json"
+          }
+        ]
+      },
+      {
+        "kind": "keeps",
+        "name": "settings",
+        "changed": "virus_changed",
+        "keys": [
+          {
+            "name": "virus_stack",
+            "files": [
+              "synth"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null,
+  "works_with": [],
+  "serves": [],
+  "exports": []
+}

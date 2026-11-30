@@ -242,7 +242,7 @@ static u32 read_choice(int value, u32 maximum) {
     return index > maximum ? maximum : index;
 }
 
-static void stock_controls(StockVoice& v, const int* words, bool immediate) {
+static void stock_controls(StockVoice& v, const int* words, bool immediate, bool snap_bank = false) {
     v.controls_pending = 0;
     for (u32 index = 0; index < 4; ++index) {
         const i32 target = clamp(words[index] >> 1, 0, one);
@@ -251,7 +251,7 @@ static void stock_controls(StockVoice& v, const int* words, bool immediate) {
         else if (target != v.actual.q30[index]) v.controls_pending |= 1u << index;
     }
     const u32 desired_bank = read_choice(words[4], 7);
-    ppg_v2_bank_select(&v.bank, desired_bank, immediate);
+    ppg_v2_bank_select(&v.bank, desired_bank, immediate || snap_bank);
     const auto preset = read_choice(words[5], 4);
     if (preset != v.preset) v.control_tick = 0;
     v.preset = preset;
@@ -336,8 +336,9 @@ __attribute__((noinline)) static void refresh_stock(StockVoice& s, u32 tick, u32
 
 // Most samples only advance the fade and cadence. Keep the refresh call for
 // a control tick that actually updates a lane, while preserving note/reset timing.
+template<bool transitions = true>
 __attribute__((always_inline)) static inline void prepare_stock(StockVoice& s) {
-    ppg_reader::advance_fade<221>(s.bank);
+    if (transitions) ppg_reader::advance_fade<221>(s.bank);
     const u32 tick = s.control_tick++;
     if (tick & 3) return;
     const u32 pending = s.controls_pending;
@@ -358,12 +359,13 @@ static inline i32 stock_soft_clip(i32 sample) {
     return sample < 0 ? -scaled : scaled;
 }
 
-template<bool have_table>
-__attribute__((always_inline)) static inline i32 stock_sample(StockVoice& state, u32 step, const unsigned* table) {
+template<bool have_table, bool user_table = false, bool transitions = true>
+__attribute__((always_inline)) static inline i32 stock_sample(StockVoice& state, u32 step, const unsigned* table,
+                                                           const unsigned char* user = nullptr) {
     auto& v = state.spectral;
     const auto& f = state.frame;
     const i32 travel = f.motion == 0 ? v.falling : f.motion == 1 ? v.rising : v.cycle;
-    const i32 destination = reflect(f.base_q16 + mul_bounded(f.amount_q16, travel));
+    const i32 destination = f.amount_q16 ? reflect(f.base_q16 + mul_bounded(f.amount_q16, travel)) : f.base_q16;
     if (--v.hold_left == 0) {
         v.held_position_q16 = ((destination + 8192) >> 14) << 14;
         v.hold_left = 441;
@@ -382,9 +384,22 @@ __attribute__((always_inline)) static inline i32 stock_sample(StockVoice& state,
     if (have_table) {
         const ppg_reader::OscillatorFrame oscillator{
             step, state.twin_step, state.primary_mip, state.twin_mip,
-            static_cast<u32>(v.position_q16), static_cast<u32>(reflect(v.position_q16 + f.spread_q16)),
+            static_cast<u32>(v.position_q16), f.twin_mix_q16 ? static_cast<u32>(reflect(v.position_q16 + f.spread_q16)) : 0,
             v.pitch.grain_q16, f.twin_mix_q16};
-        sample = edge_reader::step(table, &v.oscillator, &state.bank.frame, &oscillator, &f.duty) >> 2;
+        if (user_table) {
+            const u32 phase = ppg_reader::map_duty(v.oscillator.phase, f.duty);
+            sample = wave_user_read(user, oscillator.position_q16, phase);
+            if (f.twin_mix_q16) {
+                const u32 twin = ppg_reader::map_duty(v.oscillator.twin_phase, f.duty);
+                sample = ppg_reader::interpolate_wave(sample,
+                    wave_user_read(user, oscillator.twin_position_q16, twin), f.twin_mix_q16);
+            }
+            v.oscillator.phase += step;
+            v.oscillator.twin_phase += state.twin_step;
+            sample >>= 2;
+        } else {
+            sample = edge_reader::step<transitions>(table, &v.oscillator, &state.bank.frame, &oscillator, &f.duty) >> 2;
+        }
     } else {
         v.oscillator.phase += step;
         v.oscillator.twin_phase += state.twin_step;

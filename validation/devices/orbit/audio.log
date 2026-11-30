@@ -1,0 +1,21 @@
+FX place=16 source=0 stress=0 peakQ30=419790848 rail_frames=0
+FX place=16 source=1 stress=0 peakQ30=303693824 rail_frames=0
+FX place=16 source=2 stress=0 peakQ30=536870912 rail_frames=0
+FX place=0 source=2 stress=0 peakQ30=536870912 rail_frames=0
+FX place=0 source=2 stress=1 peakQ30=579764224 rail_frames=0
+FX place=8 source=2 stress=0 peakQ30=536870912 rail_frames=0
+FX place=8 source=2 stress=1 peakQ30=579764224 rail_frames=0
+FX place=16 source=2 stress=0 peakQ30=536870912 rail_frames=0
+FX place=16 source=2 stress=1 peakQ30=579764224 rail_frames=0
+FX place=32 source=2 stress=0 peakQ30=536870912 rail_frames=0
+FX place=32 source=2 stress=1 peakQ30=579764224 rail_frames=0
+FX place=40 source=2 stress=0 peakQ30=536870912 rail_frames=0
+FX place=40 source=2 stress=1 peakQ30=579764224 rail_frames=0
+FX place=95 source=2 stress=0 peakQ30=536870912 rail_frames=0
+FX place=95 source=2 stress=1 peakQ30=579764224 rail_frames=0
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+FX place=16 source=1 stress=0 peakQ30=303693824 rail_frames=0
+FX place=16 source=1 stress=0 peakQ30=283869184 rail_frames=0
+FX place=16 source=1 stress=0 peakQ30=234291200 rail_frames=0
+Orbit stock FX Off group: on, off under Shift, on.
+Space 00/99 from mono, wet: side at 99 -11.08 dB relative to mid; mono delta -0.19 dB

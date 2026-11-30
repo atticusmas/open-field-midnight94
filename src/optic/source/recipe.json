@@ -1,0 +1,166 @@
+{
+  "about": "Bright Rim disc sampler and preloaded SFZ key and velocity zones.",
+  "name": "optic",
+  "version": 6,
+  "interface": 1,
+  "build": "optic_v5",
+  "sources": [
+    "examples/optic/optic.cpp",
+    "examples/optic/bank/optic_pcm.cpp",
+    "examples/optic/bank/optic_bank.s",
+    "examples/optic/card.s",
+    "examples/optic/pictures.s"
+  ],
+  "pictures": [
+    {
+      "name": "optic.svg",
+      "file": "examples/optic/optic.svg"
+    }
+  ],
+  "card": {
+    "level": 10,
+    "frame": "optic_frame",
+    "pick": null,
+    "input": "optic_input",
+    "pictures": true,
+    "folders": [
+      {
+        "name": "Optic Samples",
+        "place": "optic-samples"
+      },
+      {
+        "name": "Optic Auditions",
+        "place": "optic-auditions"
+      }
+    ],
+    "asks": [
+      {
+        "kind": "engine",
+        "name": "optic",
+        "stereo": true,
+        "cycles": 40000,
+        "voice_bytes": 128,
+        "voice_align": 8,
+        "render": "optic_render",
+        "reset": null,
+        "shown": "optic_shown",
+        "params": [
+          {
+            "name": "colour",
+            "low": 0,
+            "high": 32767,
+            "start": 16384
+          },
+          {
+            "name": "age",
+            "low": 0,
+            "high": 32767,
+            "start": 9830
+          },
+          {
+            "name": "warp",
+            "low": 0,
+            "high": 32767,
+            "start": 8192
+          },
+          {
+            "name": "bloom",
+            "low": 0,
+            "high": 32767,
+            "start": 11468
+          },
+          {
+            "name": "tremolo",
+            "low": 0,
+            "high": 32767,
+            "start": 0
+          },
+          {
+            "name": "dust",
+            "low": 0,
+            "high": 32767,
+            "start": 0
+          },
+          {
+            "name": "flutter",
+            "low": 0,
+            "high": 32767,
+            "start": 9300
+          },
+          {
+            "name": "bloom time",
+            "low": 0,
+            "high": 32767,
+            "start": 21200
+          }
+        ],
+        "sounds": [
+          {
+            "name": "paper choir",
+            "file": "presets/paper choir.json"
+          },
+          {
+            "name": "glass flute",
+            "file": "presets/glass flute.json"
+          },
+          {
+            "name": "film strings",
+            "file": "presets/film strings.json"
+          },
+          {
+            "name": "reed projector",
+            "file": "presets/reed projector.json"
+          },
+          {
+            "name": "hollow pipe",
+            "file": "presets/hollow pipe.json"
+          },
+          {
+            "name": "wire chime",
+            "file": "presets/wire chime.json"
+          },
+          {
+            "name": "nasal brass",
+            "file": "presets/nasal brass.json"
+          },
+          {
+            "name": "brittle glass",
+            "file": "presets/brittle glass.json"
+          }
+        ]
+      },
+      {
+        "kind": "memory",
+        "name": "optic-sfz",
+        "bytes": 25165824,
+        "align": 32
+      },
+      {
+        "kind": "keeps",
+        "name": "instrument",
+        "changed": "optic_changed",
+        "keys": [
+          {
+            "name": "optic_instrument",
+            "files": [
+              "synth"
+            ]
+          },
+          {
+            "name": "optic_drive",
+            "files": [
+              "synth"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null,
+  "works_with": [],
+  "serves": [],
+  "exports": []
+}

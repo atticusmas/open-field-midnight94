@@ -1,0 +1,8 @@
+<region> sample="Kalimba 01-b08d0fe24b.wav" lokey=48 hikey=56 pitch_keycenter=53 lovel=1 hivel=127 offset=0 end=139101 loop_mode=no_loop
+<region> sample="Kalimba 02-4815a4f85b.wav" lokey=57 hikey=61 pitch_keycenter=60 lovel=1 hivel=127 offset=0 end=145384 loop_mode=no_loop
+<region> sample="Kalimba 03-ba073ab3ea.wav" lokey=62 hikey=63 pitch_keycenter=63 lovel=1 hivel=127 offset=0 end=99713 loop_mode=no_loop
+<region> sample="Kalimba 04-1f8f11fe41.wav" lokey=64 hikey=65 pitch_keycenter=64 lovel=1 hivel=127 offset=0 end=125379 loop_mode=no_loop
+<region> sample="Kalimba 05-a83c7d25af.wav" lokey=66 hikey=67 pitch_keycenter=67 lovel=1 hivel=127 offset=0 end=92845 loop_mode=no_loop
+<region> sample="Kalimba 06-87ecd670bc.wav" lokey=68 hikey=70 pitch_keycenter=68 lovel=1 hivel=127 offset=0 end=92206 loop_mode=no_loop
+<region> sample="Kalimba 07-9ca6dad9a1.wav" lokey=71 hikey=72 pitch_keycenter=72 lovel=1 hivel=127 offset=0 end=91186 loop_mode=no_loop
+<region> sample="Kalimba 08-636e41c4f9.wav" lokey=73 hikey=84 pitch_keycenter=73 lovel=1 hivel=127 offset=0 end=90531 loop_mode=no_loop

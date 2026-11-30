@@ -1,0 +1,1 @@
+{"adsr":[64,16064,32767,10688,2048,64,5117,24575],"fx_active":false,"fx_params":[12672,16448,3584,6663,8000,8000,8000,8000],"fx_type":"spring","knobs":[8192,11468,18200,14745,0,16384,11800,8192],"lfo_active":false,"lfo_params":[4773,-26,264,12409,0,0,0,0],"lfo_type":"tremolo","name":"aperture bass","octave":0,"synth_version":3,"type":"dsynth","op1f_engine":"wave"}

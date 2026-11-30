@@ -1,0 +1,1 @@
+{"adsr":[64,8300,12100,6100,2048,64,5117,24575],"fx_active":false,"fx_params":[12672,16448,3584,6663,8000,8000,8000,8000],"fx_type":"spring","knobs":[13107,16384,21400,3277,14043,8519,11100,16384],"lfo_active":false,"lfo_params":[4773,-26,264,12409,0,0,0,0],"lfo_type":"tremolo","name":"reed current","octave":0,"synth_version":3,"type":"dsynth","op1f_engine":"wave"}

@@ -1,0 +1,209 @@
+{
+  "sample_rate": 44100,
+  "method": "Desktop callbacks at packed starts. Fixed note matches the RMS from sample 768 to 11000 of each take. The FLACs play 00, 45 and 99 in order. Six-voice stresses report the sum before the host envelope. Chain taps are serial host calls using packed picker values.",
+  "identical_rc6_captures": {
+    "wave/default.pcm": "ccb4bcf08ad77c6d8b639060088323ab3365f12f14ebfb4d097e3e36fdb71045",
+    "optic/default.pcm": "164106fceef9742061e3b0c531495711bc87f74ba539f268aba2d58e17a71bc4",
+    "virus/default.pcm": "f995f59c46c6f60e29b80421539325f160fbc73bd40f8ff6f257620e7eecc0ad",
+    "virus/resonance-21463.pcm": "bee0b9217b56c2a1f8f269b6f757494be48f62c60cb3100073375ee40bdc4d50",
+    "virus/resonance-32767.pcm": "30c7d295dd2054d9f9bee02c5cc56928c271e9afb2cf8ce379bc2247557d964b"
+  },
+  "drive": {
+    "wave": {
+      "factory": {
+        "levels": {
+          "00": {
+            "peak_dbfs": -23.34,
+            "rms_dbfs": -25.3,
+            "mono_rms_dbfs": -25.3
+          },
+          "45": {
+            "peak_dbfs": -19.45,
+            "rms_dbfs": -20.21,
+            "mono_rms_dbfs": -20.21,
+            "rms_matched_difference_db": -17.21,
+            "six_voice_peak_dbfs": -4.02,
+            "six_voice_rail_samples": 0
+          },
+          "99": {
+            "peak_dbfs": -18.06,
+            "rms_dbfs": -18.12,
+            "mono_rms_dbfs": -18.12,
+            "rms_matched_difference_db": -11.95,
+            "six_voice_peak_dbfs": -2.5,
+            "six_voice_rail_samples": 0
+          }
+        },
+        "chain_at_99": [
+          {
+            "effect": "orbit",
+            "placement": 32,
+            "peak_dbfs": -2.0,
+            "rms_dbfs": -14.05,
+            "mono_rms_dbfs": -14.07
+          },
+          {
+            "effect": "cube",
+            "placement": 33,
+            "peak_dbfs": -2.11,
+            "rms_dbfs": -13.84,
+            "mono_rms_dbfs": -13.86
+          },
+          {
+            "effect": "squash",
+            "placement": 16,
+            "peak_dbfs": -3.72,
+            "rms_dbfs": -16.57,
+            "mono_rms_dbfs": -16.59
+          }
+        ]
+      },
+      "user": {
+        "levels": {
+          "00": {
+            "peak_dbfs": -25.95,
+            "rms_dbfs": -28.67,
+            "mono_rms_dbfs": -28.67
+          },
+          "45": {
+            "peak_dbfs": -19.94,
+            "rms_dbfs": -21.51,
+            "mono_rms_dbfs": -21.51,
+            "rms_matched_difference_db": -22.9,
+            "six_voice_peak_dbfs": -4.56,
+            "six_voice_rail_samples": 0
+          },
+          "99": {
+            "peak_dbfs": -18.06,
+            "rms_dbfs": -18.12,
+            "mono_rms_dbfs": -18.12,
+            "rms_matched_difference_db": -13.69,
+            "six_voice_peak_dbfs": -2.5,
+            "six_voice_rail_samples": 0
+          }
+        },
+        "chain_at_99": [
+          {
+            "effect": "orbit",
+            "placement": 32,
+            "peak_dbfs": -1.93,
+            "rms_dbfs": -12.34,
+            "mono_rms_dbfs": -12.36
+          },
+          {
+            "effect": "cube",
+            "placement": 33,
+            "peak_dbfs": -2.0,
+            "rms_dbfs": -12.36,
+            "mono_rms_dbfs": -12.38
+          },
+          {
+            "effect": "squash",
+            "placement": 16,
+            "peak_dbfs": -4.11,
+            "rms_dbfs": -15.68,
+            "mono_rms_dbfs": -15.7
+          }
+        ]
+      }
+    },
+    "optic": {
+      "factory": {
+        "levels": {
+          "00": {
+            "peak_dbfs": -20.99,
+            "rms_dbfs": -28.46,
+            "mono_rms_dbfs": -28.46
+          },
+          "45": {
+            "peak_dbfs": -18.91,
+            "rms_dbfs": -24.19,
+            "mono_rms_dbfs": -24.19,
+            "rms_matched_difference_db": -10.49,
+            "six_voice_peak_dbfs": -6.57,
+            "six_voice_rail_samples": 0
+          },
+          "99": {
+            "peak_dbfs": -18.06,
+            "rms_dbfs": -19.18,
+            "mono_rms_dbfs": -19.18,
+            "rms_matched_difference_db": -2.71,
+            "six_voice_peak_dbfs": -2.5,
+            "six_voice_rail_samples": 0
+          }
+        },
+        "chain_at_99": [
+          {
+            "effect": "orbit",
+            "placement": 32,
+            "peak_dbfs": -3.49,
+            "rms_dbfs": -14.99,
+            "mono_rms_dbfs": -15.01
+          },
+          {
+            "effect": "cube",
+            "placement": 33,
+            "peak_dbfs": -3.09,
+            "rms_dbfs": -15.44,
+            "mono_rms_dbfs": -15.45
+          },
+          {
+            "effect": "squash",
+            "placement": 16,
+            "peak_dbfs": -5.15,
+            "rms_dbfs": -17.35,
+            "mono_rms_dbfs": -17.37
+          }
+        ]
+      },
+      "user": {
+        "levels": {
+          "00": {
+            "peak_dbfs": -19.8,
+            "rms_dbfs": -28.72,
+            "mono_rms_dbfs": -28.76
+          },
+          "45": {
+            "peak_dbfs": -18.59,
+            "rms_dbfs": -21.96,
+            "mono_rms_dbfs": -21.99,
+            "rms_matched_difference_db": -12.68,
+            "six_voice_peak_dbfs": -4.15,
+            "six_voice_rail_samples": 0
+          },
+          "99": {
+            "peak_dbfs": -18.06,
+            "rms_dbfs": -18.46,
+            "mono_rms_dbfs": -18.53,
+            "rms_matched_difference_db": -6.93,
+            "six_voice_peak_dbfs": -2.5,
+            "six_voice_rail_samples": 0
+          }
+        },
+        "chain_at_99": [
+          {
+            "effect": "orbit",
+            "placement": 32,
+            "peak_dbfs": -2.07,
+            "rms_dbfs": -15.22,
+            "mono_rms_dbfs": -15.25
+          },
+          {
+            "effect": "cube",
+            "placement": 33,
+            "peak_dbfs": -2.24,
+            "rms_dbfs": -15.31,
+            "mono_rms_dbfs": -15.35
+          },
+          {
+            "effect": "squash",
+            "placement": 16,
+            "peak_dbfs": -3.81,
+            "rms_dbfs": -18.04,
+            "mono_rms_dbfs": -18.08
+          }
+        ]
+      }
+    }
+  }
+}

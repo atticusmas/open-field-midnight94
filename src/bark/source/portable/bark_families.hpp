@@ -75,13 +75,6 @@ constexpr Contact contacts[4][3]={
     {{11000,-2400, 400, 30800, 0}, {10200,-8400, 1800, 29800, 0}, {4200,-11200, 9100, 27000, 0}},
     {{7800, 4300, 800, 31600, 0}, {1900, 9400,-1700, 30900, 0}, {-2400, 5200,14400, 27900, 0}}
 };
-// Rubber briefly unloads and recontacts. Interpolate the gain across each
-// callback to avoid block edges. The maximum return occurs at ~14.5 ms.
-inline int rubber_pressure(unsigned block){
-    constexpr int curve[]={32768,28672,22600,16000,11100,8300,9200,12900,19500,27200,31900,30800,29300,28000,27800};
-    return curve[block<14?block:14];
-}
-
 // No floating point, division, allocation, UI or native callbacks in audio.
 // The portable pitch-vector path preserves within-block changes. The public
 // Open-Field engine supplies one phase increment for the whole block.
@@ -107,14 +100,7 @@ __attribute__((always_inline)) inline void render_style(Voice&v,i32*out,Pitch pi
     }
     const i32 color=v.controls[0],bark=v.controls[2],wag=v.controls[3];
     const i32 body1=mul(v.body,k.body_decay),hit1=mul(v.hit,k.hit_decay);
-    int transient=v.hit, next_transient=hit1;
-    if(alternate && material==bark_contact::Rubber){
-        const int pressure=mix(32768,rubber_pressure(v.reserved),controls[1]);
-        const int next_pressure=mix(32768,rubber_pressure(v.reserved+1),controls[1]);
-        transient=mul(v.hit,pressure);next_transient=mul(hit1,next_pressure);
-        if(v.reserved<14)++v.reserved;
-    }
-    i32 body=v.body*128,hit=transient*128;const i32 db=body1-v.body,dh=next_transient-transient;
+    i32 body=v.body*128,hit=v.hit*128;const i32 db=body1-v.body,dh=hit1-v.hit;
     const u32 highest=block_highest(pitch);
     // Suppress complete modes before Nyquist; PM/pickup colour fades much
     // earlier. This is measured alias mitigation, not formal bandlimiting.
@@ -217,7 +203,7 @@ template<class Pitch> __attribute__((always_inline)) inline void render(Voice& v
         for (unsigned i=0;i<256;++i) output[i]=0;
         return;
     }
-    if(material>=bark_contact::Felt && material<=bark_contact::Wood)
+    if(material==bark_contact::Felt || material==bark_contact::Wood)
         by_family<true>(voice,output,pitch,controls,family,material);
     else
         by_family<false>(voice,output,pitch,controls,family,bark_contact::Original);

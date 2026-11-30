@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Finger Bass YR",
+    "regions": 11,
+    "wavs": 11,
+    "disk_file_slots": 12,
+    "ram_bank_bytes": 3861288,
+    "midi_range": [
+      26,
+      45
+    ],
+    "roots": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "loops": 0,
+    "license": "CC0-1.0",
+    "source_url": "https://github.com/freepats/electric-bass-YR/releases/download/2019-09-30/FingerBassYR-SFZ%2BWAV-20190930.7z",
+    "source_archive": "finger-bass.7z",
+    "source_sha256": "7a8075f8560c0f397283b221e35139473a2517a6fc427beed4f3fffa0619333d"
+  },
+  {
+    "name": "Tubular Bells",
+    "regions": 10,
+    "wavs": 10,
+    "disk_file_slots": 11,
+    "ram_bank_bytes": 8117992,
+    "midi_range": [
+      57,
+      85
+    ],
+    "roots": [
+      60,
+      62,
+      64,
+      66,
+      68,
+      70,
+      72,
+      74,
+      76,
+      82
+    ],
+    "loops": 0,
+    "license": "CC0-1.0",
+    "source_url": "https://github.com/freepats/tubular-bells1/releases/download/2024-11-30/TubularBells-small-SFZ%2BWAV-20241130.7z",
+    "source_archive": "tubular-bells.7z",
+    "source_sha256": "164f1cbeb125353f3bb969447715f34598f0721c37d448e5c5bc3118c4739f8a"
+  },
+  {
+    "name": "Hohner Accordion",
+    "regions": 11,
+    "wavs": 11,
+    "disk_file_slots": 12,
+    "ram_bank_bytes": 3676352,
+    "midi_range": [
+      0,
+      127
+    ],
+    "roots": [
+      47,
+      54,
+      55,
+      59,
+      60,
+      64,
+      67,
+      69,
+      72,
+      74,
+      79
+    ],
+    "loops": 11,
+    "license": "CC0-1.0",
+    "source_url": "https://github.com/freepats/button-accordion-HN/releases/download/2024-03-29/ButtonAccordionHN-SFZ%2BWAV-20240329.7z",
+    "source_archive": "accordion.7z",
+    "source_sha256": "818d3dcdbbf5c454ba3f46a3fa2c9fd77555a476a16d8e881121d6a4d0a907c7"
+  },
+  {
+    "name": "FSBS Jazz Guitar",
+    "regions": 11,
+    "wavs": 11,
+    "disk_file_slots": 12,
+    "ram_bank_bytes": 6742740,
+    "midi_range": [
+      35,
+      86
+    ],
+    "roots": [
+      36,
+      41,
+      45,
+      52,
+      55,
+      59,
+      64,
+      67,
+      74,
+      80,
+      85
+    ],
+    "loops": 6,
+    "license": "CC0-1.0",
+    "source_url": "https://github.com/freepats/electric-guitar-FSBS-jazz/releases/download/2026-08-07/EGuitarFSBS-jazz-bridge-small-SFZ%2BWAV-20260807.7z",
+    "source_archive": "jazz-guitar.7z",
+    "source_sha256": "d92a6f3d0075554151497c8aa1f7af1bf21ddf8fa7d6e975e86246ec206e0f2f"
+  },
+  {
+    "name": "Ergo Bowed",
+    "regions": 11,
+    "wavs": 11,
+    "disk_file_slots": 12,
+    "ram_bank_bytes": 3315932,
+    "midi_range": [
+      12,
+      58
+    ],
+    "roots": [
+      16,
+      18,
+      24,
+      27,
+      33,
+      36,
+      39,
+      45,
+      48,
+      54,
+      57
+    ],
+    "loops": 0,
+    "license": "CC0-1.0",
+    "source_url": "https://github.com/sfzinstruments/karoryfer.ergo/releases/download/v1.001/Karoryfer.Ergo_EUB.v1.001.zip",
+    "source_archive": "ergo.zip",
+    "source_sha256": "21202ec315d0f2cffabc7453dafed24451d27657929d4d90860c85f55e42e049"
+  }
+]

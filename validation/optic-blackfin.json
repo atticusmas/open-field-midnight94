@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "factory_stress": {
+      "callbacks": 1920,
+      "peak_cycles": 28857,
+      "mean_cycles": 28304.51,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 228524032,
+      "pcm_hash": "73469dc5"
+    },
+    "sfz_stereo_stress": {
+      "callbacks": 1920,
+      "peak_cycles": 52239,
+      "mean_cycles": 51696.54,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 224198656,
+      "pcm_hash": "d5609dc5"
+    },
+    "factory_drive": {
+      "callbacks": 1920,
+      "peak_cycles": 28857,
+      "mean_cycles": 28304.51,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 228524032,
+      "pcm_hash": "73469dc5"
+    },
+    "sfz_stereo_drive": {
+      "callbacks": 1920,
+      "peak_cycles": 52239,
+      "mean_cycles": 51696.54,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 224198656,
+      "pcm_hash": "d5609dc5"
+    }
+  },
+  "candidate": {
+    "factory_stress": {
+      "callbacks": 1920,
+      "peak_cycles": 28897,
+      "mean_cycles": 28353.26,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 228524032,
+      "pcm_hash": "73469dc5"
+    },
+    "sfz_stereo_stress": {
+      "callbacks": 1920,
+      "peak_cycles": 52281,
+      "mean_cycles": 51747.29,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 224198656,
+      "pcm_hash": "d5609dc5"
+    },
+    "factory_drive": {
+      "callbacks": 1920,
+      "peak_cycles": 37910,
+      "mean_cycles": 37366.26,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 268435456,
+      "pcm_hash": "811a9dc5"
+    },
+    "sfz_stereo_drive": {
+      "callbacks": 1920,
+      "peak_cycles": 65895,
+      "mean_cycles": 65361.29,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 268435456,
+      "pcm_hash": "5ed29dc5"
+    }
+  }
+}

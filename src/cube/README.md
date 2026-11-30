@@ -1,6 +1,8 @@
-# Cube v7
+# Cube v8
 
 Cube is a stereo resonator. Shape moves between the Wood, Voice and Metal resonator families. Morph retunes the three bands. Reso changes their resonance and the room response. Mix blends the resonator with the dry signal. The wireframe follows all four controls, including LFO modulation.
+
+Above 60, Shape spreads the tuned bands and Morph pushes their spacing further. The lower range recovers dry body inside the wet signal.
 
 The four corner values use the `00`–`99` scale. The audio kernel lives in `source/cube-engine.hpp` and `source/cube-room.hpp`. Edit `source/chamber.svg` for the background and native text anchors.
 
@@ -16,4 +18,4 @@ python3 build.py "$SDK" "$SDK/open-xy/local/toolchain" "$OUT"
 sha256sum "$OUT/cube.pack"
 ```
 
-Expected SHA-256 for the 18,290-byte pack is `0af690a65017443f9eb172d5a6b308e6d34e8cf5dafda6f56a3223faadf421d5`.
+The v8 pack is 18,722 bytes with SHA-256 `3ba0d9b05ce88ce7be23ac768ad196e2c8a1f3780edc84c8f27f86181eb52f1d`. [Current checks](../../VALIDATION.md)

@@ -1,0 +1,11 @@
+<region> sample="Finger Bass YR 028-9e6fdd93fa.wav" lokey=26 hikey=28 pitch_keycenter=28 lovel=1 hivel=127 offset=0 end=253135 loop_mode=no_loop
+<region> sample="Finger Bass YR 029-a0d8df044d.wav" lokey=29 hikey=29 pitch_keycenter=29 lovel=1 hivel=127 offset=0 end=152831 loop_mode=no_loop
+<region> sample="Finger Bass YR 030-401aa19a57.wav" lokey=30 hikey=30 pitch_keycenter=30 lovel=1 hivel=127 offset=0 end=187647 loop_mode=no_loop
+<region> sample="Finger Bass YR 031-335663eec8.wav" lokey=31 hikey=31 pitch_keycenter=31 lovel=1 hivel=127 offset=0 end=208895 loop_mode=no_loop
+<region> sample="Finger Bass YR 032-013ffc2d49.wav" lokey=32 hikey=33 pitch_keycenter=32 lovel=1 hivel=127 offset=0 end=180591 loop_mode=no_loop
+<region> sample="Finger Bass YR 034-2fd3961312.wav" lokey=34 hikey=34 pitch_keycenter=34 lovel=1 hivel=127 offset=0 end=170495 loop_mode=no_loop
+<region> sample="Finger Bass YR 035-62cdee8440.wav" lokey=35 hikey=35 pitch_keycenter=35 lovel=1 hivel=127 offset=0 end=157295 loop_mode=no_loop
+<region> sample="Finger Bass YR 036-d170657f20.wav" lokey=36 hikey=36 pitch_keycenter=36 lovel=1 hivel=127 offset=0 end=140367 loop_mode=no_loop
+<region> sample="Finger Bass YR 037-fdcc231ba0.wav" lokey=37 hikey=37 pitch_keycenter=37 lovel=1 hivel=127 offset=0 end=128095 loop_mode=no_loop
+<region> sample="Finger Bass YR 038-4f8a75cab8.wav" lokey=38 hikey=38 pitch_keycenter=38 lovel=1 hivel=127 offset=0 end=113552 loop_mode=no_loop
+<region> sample="Finger Bass YR 039-36e0b1749a.wav" lokey=39 hikey=45 pitch_keycenter=39 lovel=1 hivel=127 offset=0 end=237487 loop_mode=no_loop

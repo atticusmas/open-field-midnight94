@@ -1,0 +1,11 @@
+<region> sample="FSBS Jazz Guitar 036-46bf94479b.wav" lokey=35 hikey=38 pitch_keycenter=36 lovel=1 hivel=127 offset=0 end=578445 loop_mode=loop_continuous loop_start=322894 loop_end=578430
+<region> sample="FSBS Jazz Guitar 041-7e8d187b80.wav" lokey=39 hikey=43 pitch_keycenter=41 lovel=1 hivel=127 offset=0 end=594659 loop_mode=loop_continuous loop_start=404518 loop_end=594644
+<region> sample="FSBS Jazz Guitar 045-80dd2ad214.wav" lokey=44 hikey=48 pitch_keycenter=45 lovel=1 hivel=127 offset=0 end=537779 loop_mode=loop_continuous loop_start=376518 loop_end=537764
+<region> sample="FSBS Jazz Guitar 052-46638908f2.wav" lokey=49 hikey=53 pitch_keycenter=52 lovel=1 hivel=127 offset=0 end=286445 loop_mode=loop_continuous loop_start=180709 loop_end=286430
+<region> sample="FSBS Jazz Guitar 055-cb74cd94a6.wav" lokey=54 hikey=57 pitch_keycenter=55 lovel=1 hivel=127 offset=0 end=265084 loop_mode=loop_continuous loop_start=158540 loop_end=265069
+<region> sample="FSBS Jazz Guitar 059-a2da3e7737.wav" lokey=58 hikey=61 pitch_keycenter=59 lovel=1 hivel=127 offset=0 end=219924 loop_mode=loop_continuous loop_start=126273 loop_end=219909
+<region> sample="FSBS Jazz Guitar 064-9b132c52f0.wav" lokey=62 hikey=65 pitch_keycenter=64 lovel=1 hivel=127 offset=0 end=222415 loop_mode=no_loop
+<region> sample="FSBS Jazz Guitar 067-f5b8d02b28.wav" lokey=66 hikey=70 pitch_keycenter=67 lovel=1 hivel=127 offset=0 end=229270 loop_mode=no_loop
+<region> sample="FSBS Jazz Guitar 074-39ddb0d926.wav" lokey=71 hikey=77 pitch_keycenter=74 lovel=1 hivel=127 offset=0 end=141548 loop_mode=no_loop
+<region> sample="FSBS Jazz Guitar 080-250a82d871.wav" lokey=78 hikey=82 pitch_keycenter=80 lovel=1 hivel=127 offset=0 end=191220 loop_mode=no_loop
+<region> sample="FSBS Jazz Guitar 085-1ba96120d5.wav" lokey=83 hikey=86 pitch_keycenter=85 lovel=1 hivel=127 offset=0 end=104322 loop_mode=no_loop

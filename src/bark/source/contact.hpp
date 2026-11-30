@@ -1,6 +1,6 @@
 #pragma once
 namespace bark_contact {
-enum Kind { Original, Felt, Rubber, Wood };
+enum Kind { Original, Felt, SpringSteel, Wood };
 // Keep every value of the v1 layout word (six) untouched. Word seven held 32767
 // in all eight authored patches and had no published meaning in Bark v1 or v2.
 // Narrow interior recall windows also tolerate the base's carrier quantization.

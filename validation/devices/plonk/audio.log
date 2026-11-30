@@ -1,0 +1,19 @@
+SYNTH peakQ30=96993280 sumPeakQ31=988774400 nonzero=1080818 rail_samples=0 six voices
+SYNTH peakQ30=99614720 sumPeakQ31=1002668032 nonzero=1162218 rail_samples=0 six voices
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+preset aquatic
+SYNTH peakQ30=73662464 sumPeakQ31=601292800 nonzero=1145552 rail_samples=0 six voices
+preset brass rivet
+SYNTH peakQ30=86098598 sumPeakQ31=633339904 nonzero=1375792 rail_samples=0 six voices
+preset glass droplets
+SYNTH peakQ30=71204864 sumPeakQ31=485949440 nonzero=1052924 rail_samples=0 six voices
+preset init
+SYNTH peakQ30=96993280 sumPeakQ31=988774400 nonzero=1080818 rail_samples=0 six voices
+preset low tine
+SYNTH peakQ30=127943768 sumPeakQ31=967248040 nonzero=1123088 rail_samples=0 six voices
+preset rubber bass
+SYNTH peakQ30=81952768 sumPeakQ31=901480448 nonzero=1133828 rail_samples=0 six voices
+preset tank bell
+SYNTH peakQ30=110146984 sumPeakQ31=725621113 nonzero=1375750 rail_samples=0 six voices
+preset wood block
+SYNTH peakQ30=106856448 sumPeakQ31=869695488 nonzero=891242 rail_samples=0 six voices

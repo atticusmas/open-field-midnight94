@@ -1,11 +1,11 @@
-# Bark v12
+# Bark v13
 
 Bark models four electric pianos. The central illustration shows the mechanism for the selected piano and moves with the controls.
 
 | Encoder | Turn | Press |
 | --- | --- | --- |
 | Blue | Color | Select Rhodes, Wurli, Pianet or CP-70 |
-| Ochre | Strike intensity | Cycle the piano’s original contact, Felt, Rubber and Wood |
+| Ochre | Strike intensity | Cycle the piano’s original contact, Felt, Spring Steel and Wood |
 | Gray | Bark | |
 | Red | Tremolo | |
 
@@ -13,7 +13,7 @@ Hold Shift while turning for finer control. The original contact is Tine Hammer 
 
 ## Factory presets
 
-Smoked Tines, Velvet Tide, Redline Reed, Reed Clav, Finger Pop, Rebound Bass, Stage Eighty and Felt Room. Each preset stores volume 75.
+Smoked Tines, Velvet Tide, Redline Reed, Reed Clav, Finger Pop, Steel Rebound, Stage Eighty and Felt Room. Each preset stores volume 75.
 
 Color, Strike, Bark and Trem display `00` through `99` and follow LFO modulation. The eight factory sounds include the revised Felt Room. Open-Field preserves an existing same-name preset on upgrade. The release’s Felt Room preset is in `source/felt room.json`.
 
@@ -27,4 +27,4 @@ python3 build.py --sdk "$SDK" --out "$OUT/bark.pack"
 sha256sum "$OUT/bark.pack"
 ```
 
-Expected SHA-256 for the 82,239-byte pack is `1e937f83d91ce3b95ebfbeb3b705780760e308409bf06d9126785b3600cc5d50`.
+The v13 pack is 81,967 bytes with SHA-256 `f8cba7a9b4cbc167ba7da17dfb1706c4b98466d6ebd0659eeba83de5fcb93371`. [Current checks](../../VALIDATION.md)

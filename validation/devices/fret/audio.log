@@ -1,0 +1,19 @@
+SYNTH peakQ30=289931264 sumPeakQ31=1903165440 nonzero=658827 rail_samples=0 six voices
+SYNTH peakQ30=291897344 sumPeakQ31=1911947264 nonzero=536196 rail_samples=0 six voices
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+preset pocket
+SYNTH peakQ30=289931264 sumPeakQ31=1903165440 nonzero=658827 rail_samples=0 six voices
+preset rubber
+SYNTH peakQ30=281411584 sumPeakQ31=1975779328 nonzero=554383 rail_samples=0 six voices
+preset deep
+SYNTH peakQ30=284557312 sumPeakQ31=2002124800 nonzero=671356 rail_samples=0 six voices
+preset clank
+SYNTH peakQ30=399507456 sumPeakQ31=2262695936 nonzero=663967 rail_samples=0 six voices
+preset pop
+SYNTH peakQ30=384303104 sumPeakQ31=1922039808 nonzero=562733 rail_samples=0 six voices
+preset growl
+SYNTH peakQ30=354418688 sumPeakQ31=1918763008 nonzero=671176 rail_samples=0 six voices
+preset broken cab
+SYNTH peakQ30=362414080 sumPeakQ31=1972240384 nonzero=536971 rail_samples=0 six voices
+preset slide
+SYNTH peakQ30=291373056 sumPeakQ31=1853095936 nonzero=648332 rail_samples=0 six voices

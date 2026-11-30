@@ -1,0 +1,6 @@
+<region> sample="Soft C3-3b9b53b8a1.wav" lokey=0 hikey=54 pitch_keycenter=48 lovel=1 hivel=81 offset=0 end=61738 loop_mode=no_loop
+<region> sample="Soft C4-13ee42f02c.wav" lokey=55 hikey=66 pitch_keycenter=60 lovel=1 hivel=81 offset=0 end=61738 loop_mode=no_loop
+<region> sample="Soft C5-36e18d7b67.wav" lokey=67 hikey=127 pitch_keycenter=72 lovel=1 hivel=81 offset=0 end=61738 loop_mode=no_loop
+<region> sample="Firm C3-63b4199c69.wav" lokey=0 hikey=54 pitch_keycenter=48 lovel=82 hivel=127 offset=0 end=61738 loop_mode=no_loop
+<region> sample="Firm C4-bb90b99c35.wav" lokey=55 hikey=66 pitch_keycenter=60 lovel=82 hivel=127 offset=0 end=61738 loop_mode=no_loop
+<region> sample="Firm C5-19be455b58.wav" lokey=67 hikey=127 pitch_keycenter=72 lovel=82 hivel=127 offset=0 end=61738 loop_mode=no_loop

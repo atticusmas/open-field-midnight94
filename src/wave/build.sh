@@ -20,6 +20,7 @@ mkdir -p "$scratch/open-xy" "$scratch/examples"
 cp -R "$sdk/open-xy/tooling" "$scratch/open-xy/tooling"
 ln -s "$sdk/open-xy/local" "$scratch/open-xy/local"
 cp -R "$project/source" "$scratch/examples/wave"
+cp -R "$project/../common" "$scratch/common"
 cd "$scratch"
 
 python3 -I tools/pack_build.py card --recipe examples/wave/recipe.json --out examples/wave/wave_card.s

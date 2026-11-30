@@ -1,9 +1,9 @@
 {
-  "about": "Wave eight-bank wavetable engine with the prepared Pulse warp and full bank fades.",
+  "about": "Eight factory banks, WaveEdit WAV picker, and resonant per-voice low-pass.",
   "name": "wave",
-  "version": 9,
+  "version": 16,
   "interface": 1,
-  "build": "wave_v9",
+  "build": "wave_v15",
   "sources": [
     "examples/wave/audio.cpp",
     "examples/wave/audio_build.cpp",
@@ -28,21 +28,26 @@
     "pick": null,
     "pictures": true,
     "input": "wave_input",
-    "folders": [],
+    "folders": [
+      {
+        "name": "Wave Banks",
+        "place": "wave-banks"
+      }
+    ],
     "asks": [
       {
         "kind": "engine",
         "name": "wave",
         "stereo": false,
         "cycles": 40000,
-        "voice_bytes": 184,
+        "voice_bytes": 224,
         "voice_align": 4,
         "render": "wave_render",
         "reset": null,
         "shown": "wave_shown",
         "params": [
           {
-            "name": "wave",
+            "name": "position",
             "low": 0,
             "high": 32767,
             "start": 9830
@@ -54,10 +59,10 @@
             "start": 14745
           },
           {
-            "name": "pulse",
+            "name": "cutoff",
             "low": 0,
             "high": 32767,
-            "start": 16384
+            "start": 28700
           },
           {
             "name": "twin",
@@ -72,6 +77,18 @@
             "start": 0
           },
           {
+            "name": "pulse",
+            "low": 0,
+            "high": 32767,
+            "start": 16384
+          },
+          {
+            "name": "resonance",
+            "low": 0,
+            "high": 32767,
+            "start": 4800
+          },
+          {
             "name": "motion",
             "low": 0,
             "high": 4,
@@ -80,36 +97,36 @@
         ],
         "sounds": [
           {
-            "name": "clock bass",
-            "file": "presets/clock bass.json"
+            "name": "aperture bass",
+            "file": "presets/aperture bass.json"
           },
           {
-            "name": "frozen vowel",
-            "file": "presets/frozen vowel.json"
+            "name": "frozen aperture",
+            "file": "presets/frozen aperture.json"
           },
           {
-            "name": "hollow init",
-            "file": "presets/hollow init.json"
+            "name": "hollow dusk",
+            "file": "presets/hollow dusk.json"
           },
           {
-            "name": "ice window",
-            "file": "presets/ice window.json"
+            "name": "ice spectrum",
+            "file": "presets/ice spectrum.json"
           },
           {
-            "name": "twin wires",
-            "file": "presets/twin wires.json"
+            "name": "twin prism",
+            "file": "presets/twin prism.json"
           },
           {
-            "name": "reed stab",
-            "file": "presets/reed stab.json"
+            "name": "reed current",
+            "file": "presets/reed current.json"
           },
           {
-            "name": "choir haze",
-            "file": "presets/choir haze.json"
+            "name": "choir veils",
+            "file": "presets/choir veils.json"
           },
           {
-            "name": "broken bells",
-            "file": "presets/broken bells.json"
+            "name": "fracture bells",
+            "file": "presets/fracture bells.json"
           }
         ]
       },
@@ -118,6 +135,31 @@
         "name": "wave-tables",
         "bytes": 393216,
         "align": 32
+      },
+      {
+        "kind": "memory",
+        "name": "wave-edit",
+        "bytes": 737280,
+        "align": 32
+      },
+      {
+        "kind": "keeps",
+        "name": "bank",
+        "changed": "wave_changed",
+        "keys": [
+          {
+            "name": "wave_file",
+            "files": [
+              "synth"
+            ]
+          },
+          {
+            "name": "wave_drive",
+            "files": [
+              "synth"
+            ]
+          }
+        ]
       }
     ]
   },

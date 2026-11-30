@@ -1,0 +1,49 @@
+SYNTH peakQ30=73138176 sumPeakQ31=820379648 nonzero=688102 rail_samples=0 six voices
+SYNTH peakQ30=73498624 sumPeakQ31=813170688 nonzero=687946 rail_samples=0 six voices
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+Wave Amber Vowels: three distinct positions, peak -22.80 dBFS
+Wave Binary Steps: three distinct positions, peak -22.24 dBFS
+Wave Bronze Thread: three distinct positions, peak -23.87 dBFS
+Wave Copper Pulse: three distinct positions, peak -22.84 dBFS
+Wave Folding Light: three distinct positions, peak -22.27 dBFS
+Wave Glass Airways: three distinct positions, peak -23.41 dBFS
+Wave Hollow Spiral: three distinct positions, peak -22.23 dBFS
+Wave Night Lattice: three distinct positions, peak -22.58 dBFS
+Wave Organ Fold: three distinct positions, peak -23.94 dBFS
+Wave Phase Ladder: three distinct positions, peak -25.37 dBFS
+Wave Quartz Bells: three distinct positions, peak -23.73 dBFS
+Wave Ringing Dust: three distinct positions, peak -22.77 dBFS
+Wave Rosin Arc: three distinct positions, peak -22.66 dBFS
+Wave Silver Choir: three distinct positions, peak -22.93 dBFS
+Wave Soft Prism: three distinct positions, peak -22.30 dBFS
+Wave Split Reed: three distinct positions, peak -22.08 dBFS
+Wave Sub Lantern: three distinct positions, peak -26.24 dBFS
+Wave Tin Halo: three distinct positions, peak -24.80 dBFS
+Wave Velvet Saw: three distinct positions, peak -24.10 dBFS
+Wave: 19 banks available together with a malformed WAV excluded
+Drive 45 six-voice factory stress
+SYNTH peakQ30=114851840 sumPeakQ31=1351811072 nonzero=687938 rail_samples=0 six voices
+Drive 99 six-voice factory stress
+SYNTH peakQ30=134217728 sumPeakQ31=1610612736 nonzero=687938 rail_samples=0 six voices
+Drive 45 six-voice user stress
+SYNTH peakQ30=115441664 sumPeakQ31=1269891072 nonzero=688048 rail_samples=0 six voices
+Drive 99 six-voice user stress
+SYNTH peakQ30=134217728 sumPeakQ31=1610612736 nonzero=688048 rail_samples=0 six voices
+Drive: 00/45/99 on factory and user sources, slot isolation, neutral preset and saved recall
+Drive restored on a new start before any knob input
+preset aperture bass
+SYNTH peakQ30=74317824 sumPeakQ31=807010304 nonzero=688068 rail_samples=0 six voices
+preset frozen aperture
+SYNTH peakQ30=73728000 sumPeakQ31=839974912 nonzero=688098 rail_samples=0 six voices
+preset hollow dusk
+SYNTH peakQ30=73138176 sumPeakQ31=820379648 nonzero=688102 rail_samples=0 six voices
+preset ice spectrum
+SYNTH peakQ30=78413824 sumPeakQ31=818479104 nonzero=687956 rail_samples=0 six voices
+preset twin prism
+SYNTH peakQ30=72482816 sumPeakQ31=607715328 nonzero=687864 rail_samples=0 six voices
+preset reed current
+SYNTH peakQ30=79233024 sumPeakQ31=896729088 nonzero=688096 rail_samples=0 six voices
+preset choir veils
+SYNTH peakQ30=76808192 sumPeakQ31=802029568 nonzero=688066 rail_samples=0 six voices
+preset fracture bells
+SYNTH peakQ30=70352896 sumPeakQ31=692125696 nonzero=687956 rail_samples=0 six voices

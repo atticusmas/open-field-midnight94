@@ -1,0 +1,1 @@
+{"adsr":[390,9800,24800,12700,4000,4800,8192,24576],"fx_active":false,"fx_params":[12672,16448,3584,6663,8000,8000,8000,8000],"fx_type":"spring","knobs":[7864,19005,9830,15728,0,2500,9300,20300],"lfo_active":false,"lfo_params":[4773,-26,264,12409,0,0,0,0],"lfo_type":"tremolo","name":"paper choir","octave":0,"synth_version":3,"type":"dsynth","op1f_engine":"optic"}

@@ -1,6 +1,6 @@
 {
   "name": "bark",
-  "version": 12,
+  "version": 13,
   "interface": 1,
   "build": "build_bark",
   "sources": [
@@ -102,8 +102,8 @@
             "file": "finger pop.json"
           },
           {
-            "name": "rebound bass",
-            "file": "rebound bass.json"
+            "name": "steel rebound",
+            "file": "steel rebound.json"
           },
           {
             "name": "stage eighty",

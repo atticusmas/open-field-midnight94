@@ -1,0 +1,11 @@
+<region> sample="Ergo Bowed 016-bd75e94d1e.wav" lokey=12 hikey=17 pitch_keycenter=16 lovel=1 hivel=127 offset=0 end=246824 loop_mode=no_loop
+<region> sample="Ergo Bowed 018-405b0dcece.wav" lokey=18 hikey=21 pitch_keycenter=18 lovel=1 hivel=127 offset=0 end=252331 loop_mode=no_loop
+<region> sample="Ergo Bowed 024-12858d8c5d.wav" lokey=22 hikey=25 pitch_keycenter=24 lovel=1 hivel=127 offset=0 end=232901 loop_mode=no_loop
+<region> sample="Ergo Bowed 027-ce55565dd4.wav" lokey=26 hikey=30 pitch_keycenter=27 lovel=1 hivel=127 offset=0 end=181327 loop_mode=no_loop
+<region> sample="Ergo Bowed 033-8c6016005f.wav" lokey=31 hikey=34 pitch_keycenter=33 lovel=1 hivel=127 offset=0 end=136249 loop_mode=no_loop
+<region> sample="Ergo Bowed 036-2f5e5f8f6e.wav" lokey=35 hikey=37 pitch_keycenter=36 lovel=1 hivel=127 offset=0 end=128348 loop_mode=no_loop
+<region> sample="Ergo Bowed 039-6d75773f1e.wav" lokey=38 hikey=42 pitch_keycenter=39 lovel=1 hivel=127 offset=0 end=114342 loop_mode=no_loop
+<region> sample="Ergo Bowed 045-665ab6727a.wav" lokey=43 hikey=46 pitch_keycenter=45 lovel=1 hivel=127 offset=0 end=104615 loop_mode=no_loop
+<region> sample="Ergo Bowed 048-ed77c4c2b1.wav" lokey=47 hikey=51 pitch_keycenter=48 lovel=1 hivel=127 offset=0 end=96254 loop_mode=no_loop
+<region> sample="Ergo Bowed 054-66cdbcc43a.wav" lokey=52 hikey=55 pitch_keycenter=54 lovel=1 hivel=127 offset=0 end=99564 loop_mode=no_loop
+<region> sample="Ergo Bowed 057-3430203d0e.wav" lokey=56 hikey=58 pitch_keycenter=57 lovel=1 hivel=127 offset=0 end=64952 loop_mode=no_loop

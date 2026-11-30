@@ -51,6 +51,7 @@ struct Kernel {
     int mix,mixTo,mixStep,mixLeft;
     int charge,heat,level,overload,low[2],offset[2];
     int deepSag,deepSagTo,retryCharge,retryFade;
+    int trim,trimTo;
     bool started,tripped;
     int protection(int overload) {
         // Resettable supply protection. The wet channel retries under
@@ -76,10 +77,14 @@ struct Kernel {
     void targets(const int controls[4],unsigned mode) {
         const int d=q15_to_unit(controls[0]),s=q15_to_unit(controls[1]),t=q15_to_unit(controls[2]);
         driveTo=control_table(curves::drive,d);
+        // Unity at the factory Drive setting. Take up to 3.2 dB off
+        // the upper range without flattening the gain/saturation sweep.
+        const int upper=within(mul(d-q(.34),q(1/.66)));
+        trimTo=one-mul(q(.31),upper);
         supplyTo=control_table(curves::supply,s);
         filterTo=control_table(curves::tone,t);
         static const int recovery[]={3929,21122,352};
-        releaseTo=recovery[(mode>>2)&3];
+        releaseTo=recovery[((mode>>2)&3)<3 ? ((mode>>2)&3) : 0];
         const int highSag=within(mul(s-q(.64),q(1/.36)));
         const int highDrive=within(mul(d-q(.72),q(1/.28)));
         deepSagTo=mul(q(.78),highSag);
@@ -100,7 +105,7 @@ struct Kernel {
         static const int defaults[]={11141,15073,17367,32767};
         targets(defaults,0);
         drive=driveTo;supply=supplyTo;filter=filterTo;release=releaseTo;stress=stressTo;
-        valve=one;targets(controls,mode);started=true;
+        valve=one;targets(controls,mode);trim=trimTo;started=true;
     }
     int channel(unsigned c,int sample,int invVoltage,int amplitude,int presence,int gain,int tear,
                 int valveBias,int valveZero,int starveBias,int starveZero) {
@@ -129,6 +134,7 @@ struct Kernel {
     void process(int* left,int* right,unsigned frames) {
         int peak=0,lastOver=0;
         for(unsigned i=0;i<frames;++i) {
+            trim=follow(trim,trimTo,transition);
             drive=follow(drive,driveTo,transition);supply=follow(supply,supplyTo,transition);
             filter=follow(filter,filterTo,transition);release=follow(release,releaseTo,transition);
             deepSag=follow(deepSag,deepSagTo,transition);
@@ -146,6 +152,7 @@ struct Kernel {
             const int gain=mul(circuit_drive(drive),voltageGain);
             int amplitude=mul(q(.25)+mul(q(.75),mul(voltage,voltage)),
                               control_table(curves::compensation,(drive-one)>>5));
+            amplitude=mul(amplitude,trim);
             if(deepSag) {
                 const int collapse=mul(deepSag,within(2*(invVoltage-q(.44))));
                 amplitude=mul(amplitude,one-collapse);

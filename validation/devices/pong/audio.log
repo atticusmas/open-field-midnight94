@@ -1,0 +1,16 @@
+FX place=16 source=0 stress=0 peakQ30=530495103 rail_frames=0
+FX place=16 source=1 stress=0 peakQ30=434166488 rail_frames=0
+FX place=16 source=2 stress=0 peakQ30=685112443 rail_frames=0
+FX place=0 source=2 stress=0 peakQ30=685112443 rail_frames=0
+FX place=0 source=2 stress=1 peakQ30=693934244 rail_frames=0
+FX place=8 source=2 stress=0 peakQ30=685112443 rail_frames=0
+FX place=8 source=2 stress=1 peakQ30=693934244 rail_frames=0
+FX place=16 source=2 stress=0 peakQ30=685112443 rail_frames=0
+FX place=16 source=2 stress=1 peakQ30=693934244 rail_frames=0
+FX place=32 source=2 stress=0 peakQ30=685112443 rail_frames=0
+FX place=32 source=2 stress=1 peakQ30=693934244 rail_frames=0
+FX place=40 source=2 stress=0 peakQ30=685112443 rail_frames=0
+FX place=40 source=2 stress=1 peakQ30=693934244 rail_frames=0
+FX place=95 source=2 stress=0 peakQ30=685112443 rail_frames=0
+FX place=95 source=2 stress=1 peakQ30=693934244 rail_frames=0
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.

@@ -1,0 +1,10 @@
+<region> sample="Tubular Bells 060-3ffd84bf4c.wav" lokey=57 hikey=61 pitch_keycenter=60 lovel=1 hivel=127 offset=0 end=415215 loop_mode=no_loop
+<region> sample="Tubular Bells 062-c8d028fd62.wav" lokey=62 hikey=63 pitch_keycenter=62 lovel=1 hivel=127 offset=0 end=442513 loop_mode=no_loop
+<region> sample="Tubular Bells 064-19ea990fb6.wav" lokey=64 hikey=65 pitch_keycenter=64 lovel=1 hivel=127 offset=0 end=426351 loop_mode=no_loop
+<region> sample="Tubular Bells 066-bb4e7849b5.wav" lokey=66 hikey=67 pitch_keycenter=66 lovel=1 hivel=127 offset=0 end=474494 loop_mode=no_loop
+<region> sample="Tubular Bells 068-bc90998602.wav" lokey=68 hikey=69 pitch_keycenter=68 lovel=1 hivel=127 offset=0 end=432708 loop_mode=no_loop
+<region> sample="Tubular Bells 070-6ae978771a.wav" lokey=70 hikey=71 pitch_keycenter=70 lovel=1 hivel=127 offset=0 end=299915 loop_mode=no_loop
+<region> sample="Tubular Bells 072-cf6a5590ca.wav" lokey=72 hikey=73 pitch_keycenter=72 lovel=1 hivel=127 offset=0 end=444721 loop_mode=no_loop
+<region> sample="Tubular Bells 074-69cc41fb98.wav" lokey=74 hikey=75 pitch_keycenter=74 lovel=1 hivel=127 offset=0 end=365763 loop_mode=no_loop
+<region> sample="Tubular Bells 076-ec3b795869.wav" lokey=76 hikey=79 pitch_keycenter=76 lovel=1 hivel=127 offset=0 end=375105 loop_mode=no_loop
+<region> sample="Tubular Bells 082-17b5a906c3.wav" lokey=80 hikey=85 pitch_keycenter=82 lovel=1 hivel=127 offset=0 end=381979 loop_mode=no_loop

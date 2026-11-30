@@ -1,0 +1,760 @@
+{
+  "ampig": {
+    "params": [
+      [
+        "drive",
+        0,
+        32767,
+        11141
+      ],
+      [
+        "sag",
+        0,
+        32767,
+        15073
+      ],
+      [
+        "tone",
+        0,
+        32767,
+        17367
+      ],
+      [
+        "mix",
+        0,
+        32767,
+        32767
+      ]
+    ],
+    "factory_sounds": [],
+    "bytes_per_instance": 256,
+    "declared_cycles": 84000,
+    "program": "ampig/host"
+  },
+  "bark": {
+    "params": [
+      [
+        "color",
+        0,
+        32767,
+        13762
+      ],
+      [
+        "strike",
+        0,
+        32767,
+        14745
+      ],
+      [
+        "bark",
+        0,
+        32767,
+        16056
+      ],
+      [
+        "trem",
+        0,
+        32767,
+        0
+      ],
+      [
+        "piano",
+        0,
+        32767,
+        4096
+      ],
+      [
+        "reserved",
+        0,
+        32767,
+        0
+      ],
+      [
+        "material",
+        0,
+        32767,
+        32767
+      ]
+    ],
+    "factory_sounds": [
+      "smoked tines",
+      "velvet tide",
+      "redline reed",
+      "reed clav",
+      "finger pop",
+      "steel rebound",
+      "stage eighty",
+      "felt room"
+    ],
+    "bytes_per_instance": 560,
+    "declared_cycles": 40000,
+    "program": "bark/host"
+  },
+  "cube": {
+    "params": [
+      [
+        "shape",
+        0,
+        32767,
+        8192
+      ],
+      [
+        "morph",
+        0,
+        32767,
+        11468
+      ],
+      [
+        "reso",
+        0,
+        32767,
+        9830
+      ],
+      [
+        "mix",
+        0,
+        32767,
+        14745
+      ]
+    ],
+    "factory_sounds": [],
+    "bytes_per_instance": 768,
+    "declared_cycles": 84000,
+    "program": "cube/host"
+  },
+  "fret": {
+    "params": [
+      [
+        "hand",
+        0,
+        32767,
+        12451
+      ],
+      [
+        "position",
+        0,
+        32767,
+        16384
+      ],
+      [
+        "mute",
+        0,
+        32767,
+        8192
+      ],
+      [
+        "amp",
+        0,
+        32767,
+        6553
+      ],
+      [
+        "strings",
+        0,
+        32767,
+        0
+      ],
+      [
+        "pickup",
+        0,
+        32767,
+        16384
+      ],
+      [
+        "damper",
+        0,
+        32767,
+        0
+      ],
+      [
+        "circuit",
+        0,
+        32767,
+        0
+      ]
+    ],
+    "factory_sounds": [
+      "pocket",
+      "rubber",
+      "deep",
+      "clank",
+      "pop",
+      "growl",
+      "broken cab",
+      "slide"
+    ],
+    "bytes_per_instance": 256,
+    "declared_cycles": 40000,
+    "program": "fret/host"
+  },
+  "optic": {
+    "params": [
+      [
+        "colour",
+        0,
+        32767,
+        16384
+      ],
+      [
+        "age",
+        0,
+        32767,
+        9830
+      ],
+      [
+        "warp",
+        0,
+        32767,
+        8192
+      ],
+      [
+        "bloom",
+        0,
+        32767,
+        11468
+      ],
+      [
+        "tremolo",
+        0,
+        32767,
+        0
+      ],
+      [
+        "dust",
+        0,
+        32767,
+        0
+      ],
+      [
+        "flutter",
+        0,
+        32767,
+        9300
+      ],
+      [
+        "bloom time",
+        0,
+        32767,
+        21200
+      ]
+    ],
+    "factory_sounds": [
+      "paper choir",
+      "glass flute",
+      "film strings",
+      "reed projector",
+      "hollow pipe",
+      "wire chime",
+      "nasal brass",
+      "brittle glass"
+    ],
+    "bytes_per_instance": 128,
+    "declared_cycles": 40000,
+    "program": "optic/host"
+  },
+  "orbit": {
+    "params": [
+      [
+        "speed",
+        0,
+        32767,
+        4700
+      ],
+      [
+        "drift",
+        0,
+        32767,
+        17000
+      ],
+      [
+        "space",
+        0,
+        32767,
+        26600
+      ],
+      [
+        "mix",
+        0,
+        32767,
+        9600
+      ]
+    ],
+    "factory_sounds": [],
+    "bytes_per_instance": 8268,
+    "declared_cycles": 56000,
+    "program": "orbit/host"
+  },
+  "organ": {
+    "params": [
+      [
+        "tone",
+        0,
+        32767,
+        3932
+      ],
+      [
+        "low",
+        0,
+        32767,
+        26869
+      ],
+      [
+        "mid",
+        0,
+        32767,
+        18022
+      ],
+      [
+        "high",
+        0,
+        32767,
+        10158
+      ],
+      [
+        "type",
+        0,
+        32767,
+        0
+      ],
+      [
+        "drive",
+        0,
+        32767,
+        10922
+      ],
+      [
+        "perc",
+        0,
+        32767,
+        32767
+      ],
+      [
+        "spin",
+        0,
+        32767,
+        0
+      ]
+    ],
+    "factory_sounds": [
+      "compact",
+      "continental",
+      "gospel",
+      "init",
+      "pipe",
+      "rotor cabinet",
+      "chapel air",
+      "garage reed"
+    ],
+    "bytes_per_instance": 672,
+    "declared_cycles": 40000,
+    "program": "organ/host"
+  },
+  "plonk": {
+    "params": [
+      [
+        "fold",
+        0,
+        32767,
+        11468
+      ],
+      [
+        "ratio",
+        0,
+        32767,
+        10813
+      ],
+      [
+        "strike",
+        0,
+        32767,
+        13107
+      ],
+      [
+        "chance",
+        0,
+        32767,
+        4915
+      ],
+      [
+        "wave",
+        0,
+        32767,
+        0
+      ],
+      [
+        "spring",
+        0,
+        32767,
+        0
+      ]
+    ],
+    "factory_sounds": [
+      "aquatic",
+      "brass rivet",
+      "glass droplets",
+      "init",
+      "low tine",
+      "rubber bass",
+      "tank bell",
+      "wood block"
+    ],
+    "bytes_per_instance": 1900,
+    "declared_cycles": 40000,
+    "program": "plonk/host"
+  },
+  "pong": {
+    "params": [
+      [
+        "table",
+        0,
+        32767,
+        11870
+      ],
+      [
+        "rally",
+        0,
+        32767,
+        8738
+      ],
+      [
+        "spin",
+        0,
+        32767,
+        18022
+      ],
+      [
+        "input",
+        0,
+        32767,
+        16384
+      ]
+    ],
+    "factory_sounds": [],
+    "bytes_per_instance": 790528,
+    "declared_cycles": 84000,
+    "program": "pong/host"
+  },
+  "sid": {
+    "params": [
+      [
+        "wave",
+        0,
+        32767,
+        13107
+      ],
+      [
+        "duty",
+        0,
+        32767,
+        11469
+      ],
+      [
+        "cutoff",
+        0,
+        32767,
+        16597
+      ],
+      [
+        "circuit",
+        0,
+        32767,
+        0
+      ],
+      [
+        "stack",
+        0,
+        32767,
+        0
+      ],
+      [
+        "link",
+        0,
+        32767,
+        0
+      ],
+      [
+        "response",
+        0,
+        32767,
+        0
+      ],
+      [
+        "route",
+        0,
+        32767,
+        0
+      ]
+    ],
+    "factory_sounds": [
+      "ceramic",
+      "elastic sync",
+      "glass wire",
+      "pocket bass",
+      "small lantern",
+      "pulse clavi",
+      "foil ticks",
+      "raster lead"
+    ],
+    "bytes_per_instance": 160,
+    "declared_cycles": 40000,
+    "program": "sid/host"
+  },
+  "skatter": {
+    "params": [
+      [
+        "net",
+        0,
+        32767,
+        21424
+      ],
+      [
+        "grain",
+        0,
+        32767,
+        21176
+      ],
+      [
+        "scatter",
+        0,
+        32767,
+        9830
+      ],
+      [
+        "mix",
+        0,
+        32767,
+        8192
+      ]
+    ],
+    "factory_sounds": [],
+    "bytes_per_instance": 131648,
+    "declared_cycles": 84000,
+    "program": "skatter/host"
+  },
+  "split": {
+    "params": [
+      [
+        "crossover",
+        0,
+        32767,
+        12779
+      ],
+      [
+        "low drive",
+        0,
+        32767,
+        11796
+      ],
+      [
+        "high drive",
+        0,
+        32767,
+        13434
+      ],
+      [
+        "mix",
+        0,
+        32767,
+        27524
+      ]
+    ],
+    "factory_sounds": [],
+    "bytes_per_instance": 256,
+    "declared_cycles": 84000,
+    "program": "split/host"
+  },
+  "squash": {
+    "params": [
+      [
+        "lid",
+        0,
+        32767,
+        12451
+      ],
+      [
+        "cushion",
+        0,
+        32767,
+        9830
+      ],
+      [
+        "timing",
+        0,
+        32767,
+        11796
+      ],
+      [
+        "mix",
+        0,
+        32767,
+        28180
+      ]
+    ],
+    "factory_sounds": [],
+    "bytes_per_instance": 128,
+    "declared_cycles": 84000,
+    "program": "squash/host"
+  },
+  "syrup": {
+    "params": [
+      [
+        "freq",
+        0,
+        65535,
+        58269
+      ],
+      [
+        "res",
+        0,
+        65535,
+        0
+      ],
+      [
+        "drive",
+        0,
+        65535,
+        0
+      ],
+      [
+        "mix",
+        0,
+        65535,
+        65535
+      ]
+    ],
+    "factory_sounds": [],
+    "bytes_per_instance": 232,
+    "declared_cycles": 80000,
+    "program": "syrup/host"
+  },
+  "virus": {
+    "params": [
+      [
+        "shape",
+        0,
+        32767,
+        17100
+      ],
+      [
+        "spread",
+        0,
+        32767,
+        10200
+      ],
+      [
+        "cutoff",
+        0,
+        32767,
+        23300
+      ],
+      [
+        "drive",
+        0,
+        32767,
+        11100
+      ],
+      [
+        "contour",
+        0,
+        32767,
+        0
+      ],
+      [
+        "sub",
+        0,
+        32767,
+        6800
+      ],
+      [
+        "resonance",
+        0,
+        32767,
+        6500
+      ],
+      [
+        "filter env",
+        -16384,
+        16383,
+        3800
+      ]
+    ],
+    "factory_sounds": [
+      "dark virus",
+      "hollow spores",
+      "slow colony",
+      "sterile acid",
+      "soft membrane",
+      "warm plate",
+      "filtered agar",
+      "glass incubator"
+    ],
+    "bytes_per_instance": 144,
+    "declared_cycles": 40000,
+    "program": "virus/host"
+  },
+  "wave": {
+    "params": [
+      [
+        "position",
+        0,
+        32767,
+        9830
+      ],
+      [
+        "sweep",
+        0,
+        32767,
+        14745
+      ],
+      [
+        "cutoff",
+        0,
+        32767,
+        28700
+      ],
+      [
+        "twin",
+        0,
+        32767,
+        8192
+      ],
+      [
+        "bank",
+        0,
+        7,
+        0
+      ],
+      [
+        "pulse",
+        0,
+        32767,
+        16384
+      ],
+      [
+        "resonance",
+        0,
+        32767,
+        4800
+      ],
+      [
+        "motion",
+        0,
+        4,
+        0
+      ]
+    ],
+    "factory_sounds": [
+      "aperture bass",
+      "frozen aperture",
+      "hollow dusk",
+      "ice spectrum",
+      "twin prism",
+      "reed current",
+      "choir veils",
+      "fracture bells"
+    ],
+    "bytes_per_instance": 240,
+    "declared_cycles": 40000,
+    "program": "wave/host"
+  }
+}

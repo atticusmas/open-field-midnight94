@@ -1,0 +1,114 @@
+{
+  "baseline": {
+    "factory_default": {
+      "callbacks": 1920,
+      "peak_cycles": 48889,
+      "mean_cycles": 45524.99,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 146014208,
+      "pcm_hash": "31879dc5"
+    },
+    "factory_stress": {
+      "callbacks": 1920,
+      "peak_cycles": 59111,
+      "mean_cycles": 55248.92,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 619184128,
+      "pcm_hash": "b9159dc5"
+    },
+    "wav_default": {
+      "callbacks": 1920,
+      "peak_cycles": 51035,
+      "mean_cycles": 49987.26,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 159973376,
+      "pcm_hash": "1d6f9dc5"
+    },
+    "wav_stress": {
+      "callbacks": 1920,
+      "peak_cycles": 60501,
+      "mean_cycles": 59018.22,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 357040128,
+      "pcm_hash": "92a99dc5"
+    },
+    "factory_drive": {
+      "callbacks": 1920,
+      "peak_cycles": 59111,
+      "mean_cycles": 55248.92,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 619184128,
+      "pcm_hash": "b9159dc5"
+    },
+    "wav_drive": {
+      "callbacks": 1920,
+      "peak_cycles": 60501,
+      "mean_cycles": 59018.22,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 357040128,
+      "pcm_hash": "92a99dc5"
+    }
+  },
+  "candidate": {
+    "factory_default": {
+      "callbacks": 1920,
+      "peak_cycles": 49498,
+      "mean_cycles": 46185.22,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 146014208,
+      "pcm_hash": "31879dc5"
+    },
+    "factory_stress": {
+      "callbacks": 1920,
+      "peak_cycles": 59765,
+      "mean_cycles": 55877.04,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 619184128,
+      "pcm_hash": "b9159dc5"
+    },
+    "wav_default": {
+      "callbacks": 1920,
+      "peak_cycles": 48738,
+      "mean_cycles": 47710.73,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 159973376,
+      "pcm_hash": "1d6f9dc5"
+    },
+    "wav_stress": {
+      "callbacks": 1920,
+      "peak_cycles": 57394,
+      "mean_cycles": 56100.66,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 357040128,
+      "pcm_hash": "92a99dc5"
+    },
+    "factory_drive": {
+      "callbacks": 1920,
+      "peak_cycles": 62883,
+      "mean_cycles": 58995.04,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 268435456,
+      "pcm_hash": "a2e79dc5"
+    },
+    "wav_drive": {
+      "callbacks": 1920,
+      "peak_cycles": 60512,
+      "mean_cycles": 59218.66,
+      "over_80000": 0,
+      "over_120000": 0,
+      "peak_pcm": 268435456,
+      "pcm_hash": "271d9dc5"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+SYNTH peakQ30=55967744 sumPeakQ31=516751360 nonzero=687666 rail_samples=0 six voices
+SYNTH peakQ30=96370688 sumPeakQ31=930807808 nonzero=687832 rail_samples=0 six voices
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+Virus SVF cutoff=8192 Res=21463 late_vs_early=-75.22 dB, tail 0.0 Hz
+Virus SVF cutoff=8192 Res=32603 late_vs_early=-3.33 dB, tail 236.9 Hz
+Virus SVF cutoff=8192 Res=32767 late_vs_early=-1.14 dB, tail 236.9 Hz
+Virus SVF cutoff=16384 Res=21463 late_vs_early=-74.98 dB, tail 0.0 Hz
+Virus SVF cutoff=16384 Res=32603 late_vs_early=-9.43 dB, tail 904.4 Hz
+Virus SVF cutoff=16384 Res=32767 late_vs_early=-1.76 dB, tail 904.4 Hz
+Virus SVF cutoff=24576 Res=21463 late_vs_early=-63.73 dB, tail 0.0 Hz
+Virus SVF cutoff=24576 Res=32603 late_vs_early=-31.43 dB, tail 3445.3 Hz
+Virus SVF cutoff=24576 Res=32767 late_vs_early=-5.64 dB, tail 3445.3 Hz
+SYNTH peakQ30=87162880 sumPeakQ31=688062464 nonzero=687902 rail_samples=0 six voices
+SYNTH peakQ30=105873408 sumPeakQ31=671154176 nonzero=687888 rail_samples=0 six voices
+SYNTH peakQ30=105873408 sumPeakQ31=770703360 nonzero=687860 rail_samples=0 six voices
+preset dark virus
+SYNTH peakQ30=51773440 sumPeakQ31=506200064 nonzero=687828 rail_samples=0 six voices
+preset hollow spores
+SYNTH peakQ30=80707584 sumPeakQ31=666501120 nonzero=687964 rail_samples=0 six voices
+preset slow colony
+SYNTH peakQ30=82313216 sumPeakQ31=629407744 nonzero=687866 rail_samples=0 six voices
+preset sterile acid
+SYNTH peakQ30=94240768 sumPeakQ31=812843008 nonzero=688116 rail_samples=0 six voices
+preset soft membrane
+SYNTH peakQ30=106758144 sumPeakQ31=870973440 nonzero=687982 rail_samples=0 six voices
+preset warm plate
+SYNTH peakQ30=57933824 sumPeakQ31=484966400 nonzero=687560 rail_samples=0 six voices
+preset filtered agar
+SYNTH peakQ30=62685184 sumPeakQ31=612761600 nonzero=687940 rail_samples=0 six voices
+preset glass incubator
+SYNTH peakQ30=59080704 sumPeakQ31=401342464 nonzero=687714 rail_samples=0 six voices

@@ -29,19 +29,24 @@ static inline int bank(const unsigned* a,unsigned weight,unsigned morph,unsigned
     const int lower=frame(a,weight,morph);
     return q30(mip?lerp(lower,frame(a+16,weight,morph),mip):lower);
 }
+template<bool transitions = true>
 static inline int read(const unsigned* table,const BankFrame* pair,unsigned pitch,unsigned position,unsigned phase,unsigned grain) {
     const unsigned* base=table+(phase>>25)*96+((pitch>>16)<<4)+(position>>16);
     const unsigned weight=(((phase>>9)&65535u)*(65536-grain))>>17;
     const unsigned morph=(position&65535u)>>1,mip=(pitch&65535u)>>1;
     const int next=bank(base+pair->bank*12288u,weight,morph,mip);
-    if (pair->mix_q16==65536) return next;
-    return interpolate_wave(bank(base+pair->previous*12288u,weight,morph,mip),next,pair->mix_q16);
+    if (transitions) {
+        if (pair->mix_q16!=65536)
+            return interpolate_wave(bank(base+pair->previous*12288u,weight,morph,mip),next,pair->mix_q16);
+    }
+    return next;
 }
+template<bool transitions = true>
 static inline int step(const unsigned* table,Voice* voice,const BankFrame* pair,const OscillatorFrame* control,const PulseDuty* duty) {
     const auto& p=*control;
-    int sample=read(table,pair,p.mip_q16,p.position_q16,map_duty(voice->phase,*duty),p.grain_q16);
+    int sample=read<transitions>(table,pair,p.mip_q16,p.position_q16,map_duty(voice->phase,*duty),p.grain_q16);
     if(p.twin_mix_q16) {
-        const int twin=read(table,pair,p.twin_mip_q16,p.twin_position_q16,map_duty(voice->twin_phase,*duty),p.grain_q16);
+        const int twin=read<transitions>(table,pair,p.twin_mip_q16,p.twin_position_q16,map_duty(voice->twin_phase,*duty),p.grain_q16);
         sample=interpolate_wave(sample,twin,p.twin_mix_q16);
     }
     const int quantized=(sample+(1<<18)) & ~((1<<19)-1);
@@ -53,7 +58,7 @@ static inline int step(const unsigned* table,Voice* voice,const BankFrame* pair,
 extern "C" int ppg_v2_read_fast_q30(unsigned bank,unsigned pitch,unsigned pos,unsigned phase,unsigned grain) {
     ppg_reader::BankFrame active{bank,bank,65536};
     const auto* table=wave_tables_ready();
-    return table ? edge_reader::read(table,&active,pitch,pos,phase,grain) : 0;
+    return table ? edge_reader::read<false>(table,&active,pitch,pos,phase,grain) : 0;
 }
 #ifndef PPG_PACK_ENTRY_ONLY
 extern "C" ppg_reader::i32 ppg_v2_read_banked_q30(const ppg_reader::BankFrame* bank,ppg_reader::u32 pitch,ppg_reader::u32 pos,ppg_reader::u32 phase,ppg_reader::u32 grain) {

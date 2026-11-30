@@ -1,0 +1,1 @@
+{"adsr":[256,9100,26800,6900,2048,64,5117,24900],"fx_active":false,"fx_params":[12672,16448,3584,6663,8000,8000,8000,8000],"fx_type":"spring","knobs":[17000,6000,16100,12200,9500,15000,10500,20300],"lfo_active":false,"lfo_params":[4773,-26,264,12409,0,0,0,0],"lfo_type":"tremolo","name":"dark virus","octave":-1,"synth_version":3,"type":"dsynth","op1f_engine":"virus"}

@@ -97,8 +97,13 @@ static inline void set_target(Engine& e, Controls p) {
     e.settled_morph = uint16_t(m);
     e.settled_reso = uint16_t(r);
     const uint32_t squared = (r * r) >> 15;
-    const uint32_t rq = lookup(cube::q_q12, r) + 3u * squared;
-    e.target_direct = uint16_t(7864 - ((r * 6062u) >> 15));
+    const uint32_t shape_edge = s > 19660u ? (s - 19660u) * 5u / 2u : 0;
+    const uint32_t morph_edge = m > 19660u ? (m - 19660u) * 5u / 2u : 0;
+    const uint32_t edge = shape_edge > morph_edge ? shape_edge : morph_edge;
+    const uint32_t rq = lookup(cube::q_q12, r) + 3u * squared + 14u * edge;
+    // Recover body at low and middle settings. Back the direct branch
+    // away where the narrow modes are intended to dominate the sound.
+    e.target_direct = uint16_t(23700u - ((r * 7300u) >> 15) - ((edge * 8300u) >> 15));
     const unsigned family = s >= 16384u ? 1u : 0u;
     const uint32_t shape = (s - family * 16384u) * 2u;
     // Fold wet makeup into the output coefficients. Broad bands overlap more,
@@ -111,14 +116,23 @@ static inline void set_target(Engine& e, Controls p) {
     static const int32_t log_frequencies[18] = {
         458752, 525754, 595730, 531057, 595730, 662129, 545386, 657731, 726367, 616654, 710255, 763681, 596593, 713804, 781796, 670356, 772103, 837100
     };
-    const unsigned trim = 10000u + ((r * 38000u) >> 15); // Q14, .61–2.93
+    const unsigned trim = 13400u + ((r * 34000u) >> 15); // Q14
+    // Log-frequency offsets at the ends of the two travel paths. Shape
+    // pulls the lowest mode down and splays the upper modes; Morph shifts
+    // the middle band further in the opposite direction.
+    constexpr int32_t shape_spread[] = {-84000, 28000, 96000};
+    constexpr int32_t morph_spread[] = {42000, -78000, 86000};
 
     for (unsigned band = 0; band < 3u; ++band) {
         const unsigned f0 = family * 6u + band;
         const unsigned f1 = (family + 1u) * 6u + band;
         const int32_t lo = lerp(log_frequencies[f0], log_frequencies[f0 + 3u], m);
         const int32_t hi = lerp(log_frequencies[f1], log_frequencies[f1 + 3u], m);
-        const uint32_t log = uint32_t(lerp(lo, hi, shape));
+        const int32_t spread = step(0, shape_spread[band], shape_edge, 15) +
+                               step(0, morph_spread[band], morph_edge, 15);
+        const int32_t tuned = lerp(lo, hi, shape) + spread;
+        const uint32_t log = uint32_t(tuned < 360448 ? 360448 :
+                                     tuned > 884736 ? 884736 : tuned);
         const unsigned octave = log >> 16;
         const unsigned index = (log & 65535u) >> 9;
         const unsigned remainder = log & 511u;
@@ -141,7 +155,8 @@ static inline void set_target(Engine& e, Controls p) {
         const unsigned correction = unsigned(b0_remainder != 0) + unsigned(b0_remainder > den - b0_remainder);
         const int32_t a2 = int32_t(one - 2u * uint32_t(b0) - correction);
         const int32_t family_gain = lerp(weights[family][band], weights[family + 1u][band], shape);
-        const int32_t target_gain = (family_gain * int32_t(trim) + 16384) >> 15;
+        const unsigned emphasis = (edge * (band == 1 ? 15300u : 10800u)) >> 15;
+        const int32_t target_gain = ((family_gain * int32_t(trim) + 16384) >> 15) + int32_t(emphasis);
         auto& target = e.targets[band];
         target[B0] = b0;
         target[B2] = -b0;

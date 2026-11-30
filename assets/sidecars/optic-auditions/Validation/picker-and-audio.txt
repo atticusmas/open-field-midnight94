@@ -1,0 +1,11 @@
+Finger Bass YR: 59 disk files, 11 sample roots played, peak -16.38 dBFS, kept SFZ recalled
+Finger Bass YR: 64 disk files, 11 sample roots played, peak -16.38 dBFS, kept SFZ recalled
+Tubular Bells: 59 disk files, 10 sample roots played, peak -17.82 dBFS, kept SFZ recalled
+Tubular Bells: 63 disk files, 10 sample roots played, peak -17.82 dBFS, kept SFZ recalled
+Hohner Accordion: 59 disk files, 11 sample roots played, peak -17.73 dBFS, kept SFZ recalled
+Hohner Accordion: 64 disk files, 11 sample roots played, peak -17.73 dBFS, kept SFZ recalled
+FSBS Jazz Guitar: 59 disk files, 11 sample roots played, peak -17.29 dBFS, kept SFZ recalled
+FSBS Jazz Guitar: 64 disk files, 11 sample roots played, peak -17.29 dBFS, kept SFZ recalled
+Ergo Bowed: 59 disk files, 11 sample roots played, peak -29.06 dBFS, kept SFZ recalled
+Ergo Bowed: 64 disk files, 11 sample roots played, peak -29.06 dBFS, kept SFZ recalled
+Optic v3 packed SHA-256 9e328f488c758537d2a442777158d3f2e706be2c0c33fc85b3bc42f97608d6d9

@@ -1,0 +1,51 @@
+SYNTH peakQ30=117407744 sumPeakQ31=669908992 nonzero=1374810 rail_samples=0 six voices
+SYNTH peakQ30=117440512 sumPeakQ31=551223296 nonzero=1374132 rail_samples=0 six voices
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+Optic choir: Tremolo -12.04 dB at the far end, same source waveform
+Optic flute: Tremolo -8.94 dB at the far end, same source waveform
+Optic strings: Tremolo -6.66 dB at the far end, same source waveform
+Optic reeds: Tremolo -4.86 dB at the far end, same source waveform
+Optic hollow pipe: Tremolo -4.86 dB at the far end, same source waveform
+Optic wire chime: Tremolo -6.66 dB at the far end, same source waveform
+Optic nasal brass: Tremolo -8.94 dB at the far end, same source waveform
+Optic brittle glass: Tremolo -12.04 dB at the far end, same source waveform
+Drive 45 six-voice factory stress
+SYNTH peakQ30=131596288 sumPeakQ31=1007386624 nonzero=1374054 rail_samples=0 six voices
+Drive 99 six-voice factory stress
+SYNTH peakQ30=134217728 sumPeakQ31=1610219520 nonzero=1374034 rail_samples=0 six voices
+Drive 45 six-voice user stress
+SYNTH peakQ30=126582784 sumPeakQ31=1331888128 nonzero=742283 rail_samples=0 six voices
+Drive 99 six-voice user stress
+SYNTH peakQ30=134217728 sumPeakQ31=1610612736 nonzero=742283 rail_samples=0 six voices
+Drive: 00/45/99 on factory and user sources, slot isolation, neutral preset and saved recall
+Drive restored on a new start before any knob input
+preset paper choir
+SYNTH peakQ30=98271232 sumPeakQ31=526974976 nonzero=1374226 rail_samples=0 six voices
+preset glass flute
+SYNTH peakQ30=75038720 sumPeakQ31=640385024 nonzero=1375876 rail_samples=0 six voices
+preset film strings
+SYNTH peakQ30=103219200 sumPeakQ31=497745920 nonzero=1375132 rail_samples=0 six voices
+preset reed projector
+SYNTH peakQ30=112754688 sumPeakQ31=614465536 nonzero=1376224 rail_samples=0 six voices
+preset hollow pipe
+SYNTH peakQ30=61767680 sumPeakQ31=559611904 nonzero=1376124 rail_samples=0 six voices
+preset wire chime
+SYNTH peakQ30=110100480 sumPeakQ31=762445824 nonzero=1375650 rail_samples=0 six voices
+preset nasal brass
+SYNTH peakQ30=85884928 sumPeakQ31=629702656 nonzero=1375584 rail_samples=0 six voices
+preset brittle glass
+SYNTH peakQ30=120324096 sumPeakQ31=922615808 nonzero=1373412 rail_samples=0 six voices
+Optic fresh-session recall waited for the RAM grant, then loaded the SFZ map and all six WAVs
+Concert Harp: picker preloaded 22 WAVs and played two key zones
+Kalimba: picker preloaded 8 WAVs and played two key zones
+Ocarina: picker preloaded 12 WAVs and played two key zones
+Optic: equal SFZ file names in two folders played distinct sources and recalled the correct one
+Optic Samples: Concert Harp picker, preloaded playback passed
+Optic Samples: Kalimba picker, preloaded playback passed
+Optic Samples: Ocarina picker, preloaded playback passed
+Optic Auditions: Finger Bass YR picker, preloaded playback passed
+Optic Auditions: Hohner Accordion picker, preloaded playback passed
+Optic Auditions: Tubular Bells picker, preloaded playback passed
+Optic Auditions: FSBS Jazz Guitar picker, preloaded playback passed
+Optic Auditions: Ergo Bowed picker, preloaded playback passed
+Optic Auditions patch restored from its stored library in a fresh session

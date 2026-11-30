@@ -1,0 +1,1 @@
+{"adsr":[1280,11000,20800,14100,2048,64,5117,24900],"fx_active":false,"fx_params":[12672,16448,3584,6663,8000,8000,8000,8000],"fx_type":"spring","knobs":[27000,12500,24550,10300,19400,1800,21900,24100],"lfo_active":false,"lfo_params":[4773,-26,264,12409,0,0,0,0],"lfo_type":"tremolo","name":"glass incubator","octave":1,"synth_version":3,"type":"dsynth","op1f_engine":"virus"}

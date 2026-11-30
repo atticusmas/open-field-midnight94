@@ -1,0 +1,23 @@
+SYNTH peakQ30=135430144 sumPeakQ31=1129086976 nonzero=1375800 rail_samples=0 six voices
+SYNTH peakQ30=135430144 sumPeakQ31=1129086976 nonzero=1375648 rail_samples=0 six voices
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+SYNTH peakQ30=148602880 sumPeakQ31=1167097856 nonzero=1375800 rail_samples=0 six voices
+SYNTH peakQ30=146800640 sumPeakQ31=1325694976 nonzero=1375792 rail_samples=0 six voices
+SYNTH peakQ30=181698560 sumPeakQ31=1334968320 nonzero=1375800 rail_samples=0 six voices
+SYNTH peakQ30=160202752 sumPeakQ31=1138393088 nonzero=1375794 rail_samples=0 six voices
+preset smoked tines
+SYNTH peakQ30=135430144 sumPeakQ31=1129086976 nonzero=1375800 rail_samples=0 six voices
+preset velvet tide
+SYNTH peakQ30=114163712 sumPeakQ31=1036451840 nonzero=1375677 rail_samples=0 six voices
+preset redline reed
+SYNTH peakQ30=129466368 sumPeakQ31=1213071360 nonzero=1376102 rail_samples=0 six voices
+preset reed clav
+SYNTH peakQ30=163708928 sumPeakQ31=1765212160 nonzero=1375620 rail_samples=0 six voices
+preset finger pop
+SYNTH peakQ30=144244736 sumPeakQ31=1238171648 nonzero=1373888 rail_samples=0 six voices
+preset steel rebound
+SYNTH peakQ30=202997760 sumPeakQ31=1684963328 nonzero=1375762 rail_samples=0 six voices
+preset stage eighty
+SYNTH peakQ30=113999872 sumPeakQ31=1138688000 nonzero=1375966 rail_samples=0 six voices
+preset felt room
+SYNTH peakQ30=116490240 sumPeakQ31=1258487808 nonzero=1375764 rail_samples=0 six voices

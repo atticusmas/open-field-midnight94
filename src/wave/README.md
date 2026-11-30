@@ -1,28 +1,9 @@
-# Wave v9
+# Wave 16
 
-Wave is a wavetable synth with eight banks. It sweeps through a bank’s frames and can blend in a second oscillator. The screen shows the selected bank and the two traces.
+Eight original factory banks with a six-destination LFO interface. Blue Position, ochre Sweep, gray Cutoff and red Twin make up the main page. Shift gives blue Drive, ochre Pulse and gray Resonance. Ochre click changes the displayed label and motion between Fall, Rise and Cycle. Turn ochre to set the amount. Drive saturates each voice after the resonant low-pass and is kept with the sound.
 
-| Encoder | Turn | Press |
-| --- | --- | --- |
-| Blue | **Wave** selects a position in the wavetable. | Cycles Hollow, Glass, Metal, Reed, Choir, Pulse, Octave and Broken. |
-| Ochre | **Sweep** sets how far the motion travels across the wavetable. | Cycles Fall, Rise and Cycle. |
-| Gray | **Pulse** sets the oscillator’s phase warp. | |
-| Red | **Twin** blends in the second oscillator and increases detune and wavetable spread. | |
+Blue click opens the bank browser. Turn blue to browse, click again to commit, or use red click or T1 to go back. Wave Banks accepts standard RIFF WAVs with 64 × 256 mono PCM16 samples directly. The user shelf caches up to 20 files, with a 36 KiB limit per file. Use a different filename or restart to pick up a replacement for a previously cached file.
 
-Hold Shift while turning for finer adjustment. The factory sounds are Clock Bass, Frozen Vowel, Hollow Init, Ice Window, Twin Wires, Reed Stab, Choir Haze and Broken Bells.
+Factory bank exchanges fade from the previous output for about 3 ms while reading the new bank. The continuous readouts use 00–99. Wave installs eight new preset names for the revised controls, including Hollow Dusk, Aperture Bass and Twin Prism. The original factory table sources and their provenance are in [WAVETABLES.md](WAVETABLES.md). The starter WAVs are original synthesized project assets.
 
-Wave and Sweep display amounts in wavetable frames. Pulse spans duty values `25` through `75`. Twin shows `00` through `99`. Its second trace begins to move at the first nonzero blend setting.
-
-The Field Engine Lab team authored the eight wavetable banks for Wave and approved their redistribution with the pack and its source. [Wavetable assets](WAVETABLES.md)
-
-## Build
-
-Set `SDK` to the absolute path of the Open-Field 0.20 checkout at `25a8d7f524ec3f46902cbd8a96779df32fa5e9bc` with its Blackfin toolchain installed. Run the commands from this directory. [Open-Field build guide](https://github.com/LaP0573/open-field/blob/25a8d7f524ec3f46902cbd8a96779df32fa5e9bc/docs/build.md)
-
-```sh
-OUT=$(mktemp -d)
-sh build.sh "$SDK" "$OUT/wave.pack"
-sha256sum "$OUT/wave.pack"
-```
-
-Expected SHA-256 for the 161,084-byte pack is `01a5d236676bebd6a079c635dcb91d925cb91afcf72314630637fe0364602430`.
+[Build](../../BUILD.md) · [Install](../../START-HERE.md)

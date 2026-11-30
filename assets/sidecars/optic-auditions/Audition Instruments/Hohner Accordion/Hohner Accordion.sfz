@@ -1,0 +1,11 @@
+<region> sample="Hohner Accordion 047-d283f793a3.wav" lokey=0 hikey=50 pitch_keycenter=47 lovel=1 hivel=127 offset=50 end=62654 loop_mode=loop_continuous loop_start=36018 loop_end=62654
+<region> sample="Hohner Accordion 054-1c05331996.wav" lokey=51 hikey=54 pitch_keycenter=54 lovel=1 hivel=127 offset=50 end=79367 loop_mode=loop_continuous loop_start=46413 loop_end=79367
+<region> sample="Hohner Accordion 055-8e15d77905.wav" lokey=55 hikey=57 pitch_keycenter=55 lovel=1 hivel=127 offset=50 end=93290 loop_mode=loop_continuous loop_start=66543 loop_end=93290
+<region> sample="Hohner Accordion 059-29489562f4.wav" lokey=58 hikey=59 pitch_keycenter=59 lovel=1 hivel=127 offset=50 end=91082 loop_mode=loop_continuous loop_start=76136 loop_end=91082
+<region> sample="Hohner Accordion 060-7d50d619a1.wav" lokey=60 hikey=62 pitch_keycenter=60 lovel=1 hivel=127 offset=50 end=86200 loop_mode=loop_continuous loop_start=72926 loop_end=86200
+<region> sample="Hohner Accordion 064-f65880a156.wav" lokey=63 hikey=65 pitch_keycenter=64 lovel=1 hivel=127 offset=50 end=83784 loop_mode=loop_continuous loop_start=65908 loop_end=83784
+<region> sample="Hohner Accordion 067-db4b787614.wav" lokey=66 hikey=68 pitch_keycenter=67 lovel=1 hivel=127 offset=50 end=97217 loop_mode=loop_continuous loop_start=78733 loop_end=97217
+<region> sample="Hohner Accordion 069-f412b86f02.wav" lokey=69 hikey=70 pitch_keycenter=69 lovel=1 hivel=127 offset=50 end=93453 loop_mode=loop_continuous loop_start=85262 loop_end=93453
+<region> sample="Hohner Accordion 072-aef5f8c379.wav" lokey=71 hikey=73 pitch_keycenter=72 lovel=1 hivel=127 offset=50 end=108876 loop_mode=loop_continuous loop_start=101921 loop_end=108876
+<region> sample="Hohner Accordion 074-ed03f68076.wav" lokey=74 hikey=76 pitch_keycenter=74 lovel=1 hivel=127 offset=50 end=59478 loop_mode=loop_continuous loop_start=50588 loop_end=59478
+<region> sample="Hohner Accordion 079-9bd166cd64.wav" lokey=77 hikey=127 pitch_keycenter=79 lovel=1 hivel=127 offset=50 end=63555 loop_mode=loop_continuous loop_start=58658 loop_end=63555

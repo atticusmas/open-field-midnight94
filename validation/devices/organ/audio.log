@@ -1,0 +1,19 @@
+SYNTH peakQ30=71827456 sumPeakQ31=576405504 nonzero=1375916 rail_samples=0 six voices
+SYNTH peakQ30=90243072 sumPeakQ31=776241152 nonzero=1376020 rail_samples=0 six voices
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+preset compact
+SYNTH peakQ30=39428096 sumPeakQ31=310329344 nonzero=1376000 rail_samples=0 six voices
+preset continental
+SYNTH peakQ30=46817280 sumPeakQ31=390955008 nonzero=1375984 rail_samples=0 six voices
+preset gospel
+SYNTH peakQ30=76873728 sumPeakQ31=690683904 nonzero=1376196 rail_samples=0 six voices
+preset init
+SYNTH peakQ30=60243968 sumPeakQ31=542490624 nonzero=1375932 rail_samples=0 six voices
+preset pipe
+SYNTH peakQ30=55304192 sumPeakQ31=471449600 nonzero=1376028 rail_samples=0 six voices
+preset rotor cabinet
+SYNTH peakQ30=71827456 sumPeakQ31=576405504 nonzero=1375916 rail_samples=0 six voices
+preset chapel air
+SYNTH peakQ30=56418304 sumPeakQ31=565821440 nonzero=1376108 rail_samples=0 six voices
+preset garage reed
+SYNTH peakQ30=52412416 sumPeakQ31=401866752 nonzero=1375796 rail_samples=0 six voices

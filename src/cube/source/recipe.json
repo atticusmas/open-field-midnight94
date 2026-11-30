@@ -1,9 +1,9 @@
 {
   "about": "cube stereo effect for Open-Field 0.12",
   "name": "cube",
-  "version": 7,
+  "version": 8,
   "interface": 1,
-  "build": "cube_v7",
+  "build": "cube_v8",
   "sources": [
     "examples/cube/cube.cpp",
     "examples/cube/standard_turns.cpp",

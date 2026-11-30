@@ -1,0 +1,19 @@
+SYNTH peakQ30=100958208 sumPeakQ31=837353472 nonzero=1376214 rail_samples=0 six voices
+SYNTH peakQ30=110395392 sumPeakQ31=802717696 nonzero=1376198 rail_samples=0 six voices
+Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+preset ceramic
+SYNTH peakQ30=100958208 sumPeakQ31=837353472 nonzero=1376214 rail_samples=0 six voices
+preset elastic sync
+SYNTH peakQ30=65634304 sumPeakQ31=483065856 nonzero=1375696 rail_samples=0 six voices
+preset glass wire
+SYNTH peakQ30=67698688 sumPeakQ31=649887744 nonzero=1375920 rail_samples=0 six voices
+preset pocket bass
+SYNTH peakQ30=96468992 sumPeakQ31=868909056 nonzero=1376204 rail_samples=0 six voices
+preset small lantern
+SYNTH peakQ30=87883776 sumPeakQ31=639598592 nonzero=1375422 rail_samples=0 six voices
+preset pulse clavi
+SYNTH peakQ30=71892992 sumPeakQ31=553025536 nonzero=1376246 rail_samples=0 six voices
+preset foil ticks
+SYNTH peakQ30=88080384 sumPeakQ31=372801536 nonzero=1374934 rail_samples=0 six voices
+preset raster lead
+SYNTH peakQ30=49905664 sumPeakQ31=440860672 nonzero=1375764 rail_samples=0 six voices
