@@ -1,1 +1,1 @@
-N2 result: 17 run, 0 left, 16 cards, 2340580 resident bytes, 14436636 free
+N2 result: 17 run, 0 left, 16 cards, 2342656 resident bytes, 14434560 free

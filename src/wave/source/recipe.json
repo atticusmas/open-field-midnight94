@@ -1,7 +1,7 @@
 {
   "about": "Eight factory banks, WaveEdit WAV picker, and resonant per-voice low-pass.",
   "name": "wave",
-  "version": 16,
+  "version": 17,
   "interface": 1,
   "build": "wave_v15",
   "sources": [
@@ -19,7 +19,7 @@
   "pictures": [
     {
       "name": "wave.svg",
-      "file": "examples/wave/wave.svg.make"
+      "file": "examples/wave/wave.svg"
     }
   ],
   "card": {

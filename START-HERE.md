@@ -6,6 +6,8 @@ Use a Field already on **1.7.3+0 with Open-Field 0.31, released base 49 and N2**
 
 If RC6 is already installed, replace `wave.pack`, `optic.pack` and `virus.pack` in **packs**, then restart. Your existing Wave and Optic libraries are ready to browse.
 
+If you already installed the 16-pack trial with Wave 16, replace `wave.pack` in **packs** and restart to get Wave 17's display repair. Wave 17 uses your existing sounds and Wave Banks folder.
+
 1. Unzip the Field archive. Back up your existing `packs` folder and saves. If available, run `sha256sum -c SHA256SUMS` inside the extracted ZIP.
 2. In Disk mode, copy the 16 individual `packs/*.pack` files to the Field's **packs** folder and replace their same-named files. The full-drive MTP path is `user/pk/`. Keep the matching `base.pack`. If you installed `pulsar.pack` or `culture.pack` from an earlier trial, move those files to your backup. You can also use the Open-Field installer's **+** button to install the packs.
 3. Exit Disk mode and restart. Use **Shift + T1** to pick a synth and **Shift + T3** to pick an effect on the synth, drum or Master. Open their pages with T1 or T3. Eight sounds per synth are seeded after the first start when the unit has space, and their folders appear after the next restart.

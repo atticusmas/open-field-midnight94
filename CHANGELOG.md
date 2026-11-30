@@ -4,6 +4,8 @@
 
 Virus, Optic and Orbit join the set. Wave, Bark, Ampig and Cube receive updates. The nine other packs carry forward from v0.14. The release manual shows each device’s main screen and has new Virus and Orbit descriptions. [Summary since v0.14](RELEASE-NOTES.md) · [Install and rollback](START-HERE.md)
 
+**Wave 17** fixes the blank parameter panel from the Wave 16 trial. It ships the SVG directly, retries unavailable artwork and keeps the readouts available while the panel loads. [Validation](VALIDATION.md#wave-display-repair)
+
 ## v0.15 RC7 · Drive and Filter Env
 
 - **Wave 16** and **Optic 6** use Shift + blue for 00–99 Drive. Drive adds increasing saturation to factory sounds and imported banks or samples. A saved sound recalls its own value. Factory starts are clean at 00.

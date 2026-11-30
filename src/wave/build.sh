@@ -2,7 +2,7 @@
 set -eu
 
 project=$(CDPATH= cd "$(dirname "$0")" && pwd)
-sdk=$(CDPATH= cd "${1:?Pass the Open-Field 0.14 checkout with its Blackfin toolchain}" && pwd)
+sdk=$(CDPATH= cd "${1:?Pass the Open-Field SDK checkout with its Blackfin toolchain}" && pwd)
 output=${2:?Pass an output pack filename}
 mkdir -p "$(dirname "$output")"
 output_dir=$(CDPATH= cd "$(dirname "$output")" && pwd)
@@ -23,6 +23,8 @@ cp -R "$project/source" "$scratch/examples/wave"
 cp -R "$project/../common" "$scratch/common"
 cd "$scratch"
 
+# Keep the edited artwork a complete SVG on disk, with no literal-length header.
+python3 -I -c 'from xml.etree.ElementTree import parse; parse("examples/wave/wave.svg")'
 python3 -I tools/pack_build.py card --recipe examples/wave/recipe.json --out examples/wave/wave_card.s
 python3 -I tools/pack_build.py pictures --recipe examples/wave/recipe.json --out examples/wave/wave_pictures.s
 python3 -I tools/pack_build.py build3 --recipe examples/wave/recipe.json --profile profiles/op1f-1.7.3.json --build-dir "$scratch/objects" --out "$output"

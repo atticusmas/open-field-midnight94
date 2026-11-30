@@ -13,7 +13,11 @@ using u32 = unsigned;
 constexpr u32 edge = 15u << 16;
 constexpr u32 blue = OP1F_COLOUR(0x7c,0xaa,0xcb), red = OP1F_COLOUR(0xcc,0x1f,0x00);
 constexpr u32 ochre = OP1F_COLOUR(0xb2,0x88,0x59);
-constexpr const char* names[] = {"position","fall","cutoff","twin"};
+constexpr u32 ink = OP1F_COLOUR(0xcd,0xd0,0xc2), backdrop = OP1F_COLOUR(8,11,14);
+constexpr u32 label_colors[] = {OP1F_COLOUR(0x4c,0x7d,0xa8),ochre,ink,red};
+constexpr const char* names[] = {"position","sweep","cutoff","twin"};
+constexpr const char* shift_names[] = {"drive","pulse","resonance"};
+constexpr const char* shift_ids[] = {"driveLabel","pulseLabel","resoLabel"};
 constexpr char banks[8][7] = {"hollow","glass","metal","reed","choir","pulse","octave","broken"};
 constexpr u32 motion_of[] = {0,0,1,0,2};
 constexpr int motion_preset[] = {0,2,4};
@@ -24,8 +28,8 @@ static void* document;
 static void* layers[8];
 static void* overview;
 static int last_bank = -1, last_pick = -1;
-static unsigned last_motion = 3;
 static const unsigned char* last_file;
+static bool bank_title_set;
 static void* drive_tab;
 static void* main_position;
 static void* pulse_tab;
@@ -45,7 +49,8 @@ static const unsigned char* volatile selected[8];
 static unsigned reload = 255;
 static bool disk_seen;
 static const char* const file_key = "wave_file";
-static bool tried, stood;
+static bool picture_failed, stood;
+static u32 last_picture_attempt;
 static volatile u32 shown_slot = 8, shown_flags;
 static field_ui::PanelTurns turns;
 static field_ui::KeptDrive drive("wave_drive");
@@ -70,7 +75,9 @@ struct WaveTrace {
     Point mark_top{}, mark_bottom{};
 };
 static WaveTrace primary_trace, twin_trace;
-static unsigned last_values[4] = {32768,32768,32768,32768};
+constexpr unsigned unavailable = 100, unset = 101;
+static unsigned last_values[4] = {unset,unset,unset,unset};
+static const char* last_labels[4];
 
 u32 fold(u32 x) {
     if (x >= 2 * edge) x -= 2 * edge;
@@ -163,40 +170,114 @@ void draw_sweep(void* canvas, u32 frame, u32 control, unsigned motion) {
     sweep_end(canvas,x,b,motion==0?0:-1);
     sweep_end(canvas,x,a,motion==1?0:1);
 }
-void attach() {
-    if (!tried) {
-        tried=true;
+void attach(u32 now) {
+    if (!document) {
+        if (picture_failed && now-last_picture_attempt<500) return;
+        last_picture_attempt=now;
         document=op1f_picture(&op1f_card_wave,"wave.svg");
-        if (document) {
-            char id[]="ppgBank0";
-            for (unsigned i=0; i<8; ++i) {
-                id[7]=static_cast<char>('0'+i);
-                layers[i]=op1f_node(document,id);
-                field_ui::show(layers[i],i==0);
-            }
-            overview=op1f_node(document,"waveOverview");
-            field_ui::show(overview,false);
-            for (unsigned i=0; i<4; ++i)
-                op1f_text_set(document,label_ids[i],names[i],0,i<2?OP1F_LEFT:OP1F_RIGHT);
-            drive_tab=op1f_node(document,"driveTab");
-            main_position=op1f_node(document,"mainPosition");
-            pulse_tab=op1f_node(document,"pulseTab");
-            resonance_tab=op1f_node(document,"resoTab");
-            main_sweep=op1f_node(document,"mainSweep");
-            main_cutoff=op1f_node(document,"mainCutoff");
-            browser=op1f_node(document,"waveBrowser");
-            field_ui::show(drive_tab,false);
-            field_ui::show(pulse_tab,false);
-            field_ui::show(resonance_tab,false);
-            field_ui::show(browser,false);
-            field_ui::text(document,"driveLabel","drive");
-            field_ui::text(document,"pulseLabel","pulse");
-            field_ui::text(document,"resoLabel","resonance");
-            field_ui::text(document,"pickerTitle","wave banks");
-            field_ui::text(document,"pickerHelp","blue select   /   red back");
+        picture_failed=!document;
+        if (!document) return;
+
+        char id[]="ppgBank0";
+        for (unsigned i=0; i<8; ++i) {
+            id[7]=static_cast<char>('0'+i);
+            layers[i]=op1f_node(document,id);
+            field_ui::show(layers[i],i==0);
         }
+        overview=op1f_node(document,"waveOverview");
+        drive_tab=op1f_node(document,"driveTab");
+        main_position=op1f_node(document,"mainPosition");
+        pulse_tab=op1f_node(document,"pulseTab");
+        resonance_tab=op1f_node(document,"resoTab");
+        main_sweep=op1f_node(document,"mainSweep");
+        main_cutoff=op1f_node(document,"mainCutoff");
+        browser=op1f_node(document,"waveBrowser");
+        field_ui::show(overview,false);
+        field_ui::show(drive_tab,false);
+        field_ui::show(pulse_tab,false);
+        field_ui::show(resonance_tab,false);
+        field_ui::show(browser,false);
     }
     if (!stood) stood=op1f_page_stand_in(&op1f_card_wave,0,document)!=0;
+}
+void centered_text(void* canvas, int x, int y, const char* text, u32 color, int scale) {
+    const int width=op1f_paint_text(nullptr,0,0,text,color,scale);
+    op1f_paint_text(canvas,x-width/2,y,text,color,scale);
+}
+void parameter_label(void* canvas, unsigned axis, bool tab, const char* label) {
+    const bool left=axis<2, top=(axis&1u)==0;
+    const unsigned align=tab?OP1F_CENTRE:left?OP1F_LEFT:OP1F_RIGHT;
+    if (document && last_labels[axis]!=label &&
+        op1f_text_set(document,tab?shift_ids[axis]:label_ids[axis],label,0,align))
+        last_labels[axis]=label;
+    if (!canvas || (stood && last_labels[axis]==label)) return;
+
+    const int y=top?12:158;
+    if (tab) {
+        const int x=left?10:356, width=left?69:114;
+        op1f_paint_box(canvas,x,y-8,width,22,label_colors[axis]);
+        centered_text(canvas,x+width/2,y,label,field_ui::dark,1);
+    } else {
+        const u32 color=label_colors[axis];
+        const int width=op1f_paint_text(nullptr,0,0,label,color,1);
+        op1f_paint_box(canvas,left?10:397,y-3,73,13,stood?backdrop:0);
+        op1f_paint_text(canvas,left?13:467-width,y,label,color,1);
+    }
+}
+void parameter_value(void* canvas, unsigned axis, unsigned value) {
+    if (stood && last_values[axis]==value) return;
+    char text[]="--";
+    if (value!=unavailable) field_ui::digits(value,text);
+    const bool left=axis<2;
+    if (document && last_values[axis]!=value &&
+        op1f_text_set(document,value_ids[axis],text,0,left?OP1F_LEFT:OP1F_RIGHT))
+        last_values[axis]=value;
+    if (canvas && (!stood || last_values[axis]!=value)) {
+        const int y=(axis&1u)?177:33;
+        op1f_paint_box(canvas,left?10:392,y,78,35,stood?backdrop:0);
+        op1f_paint_text(canvas,left?13:412,y,text,ink,5);
+    }
+}
+void draw_picker(void* canvas) {
+    if (stood && last_pick==int(pick)) return;
+    char label[40];
+    const char* name=pick<8?banks[pick]:shelf.entries[pick-8].name;
+    const char* title=field_pcm::display_name(name,label);
+    const char* source=pick<8?"factory":"user / 64 frames";
+    constexpr char help[]="blue select   /   red back";
+    if (document && last_pick!=int(pick) &&
+        op1f_text_set(document,"pickerTitle","wave banks",0,OP1F_CENTRE) &&
+        op1f_text_set(document,"pickerName",title,332,OP1F_CENTRE) &&
+        op1f_text_set(document,"pickerSource",source,0,OP1F_CENTRE) &&
+        op1f_text_set(document,"pickerHelp",help,0,OP1F_CENTRE))
+        last_pick=int(pick);
+    if (canvas && (!stood || last_pick!=int(pick))) {
+        op1f_paint_box(canvas,55,50,370,120,OP1F_COLOUR(16,24,32));
+        op1f_paint_box(canvas,72,81,336,44,OP1F_COLOUR(33,50,61));
+        centered_text(canvas,240,63,"wave banks",blue,1);
+        centered_text(canvas,240,96,title,field_ui::cream,1);
+        centered_text(canvas,240,133,source,field_ui::grey,1);
+        centered_text(canvas,240,149,help,field_ui::cream,1);
+    }
+}
+void draw_bank(void* canvas, unsigned slot, unsigned bank, const unsigned char* file) {
+    if (document && (int(bank)!=last_bank || file!=last_file)) {
+        for (unsigned i=0;i<8;++i) field_ui::show(layers[i],!file && i==bank);
+        if (file!=last_file) {
+            field_ui::show(overview,false);
+            overview_row=0;
+        }
+        last_bank=int(bank);
+        last_file=file;
+        bank_title_set=false;
+    }
+    if (stood && bank_title_set) return;
+    char label[40];
+    const char* title=field_pcm::display_name(file?requested[slot]:banks[bank],label);
+    if (document && !bank_title_set)
+        bank_title_set=op1f_text_set(document,"bankName",title,294,OP1F_CENTRE)!=0;
+    // The base writes its own engine name on the blank stand-in.
+    if (canvas && stood && !bank_title_set) centered_text(canvas,240,24,title,ink,1);
 }
 void refresh_files() {
     const unsigned count = shelf.size;
@@ -309,17 +390,17 @@ extern "C" void wave_frame(const Op1fFrame* now) {
     if (disk_seen) { shelf.rescan(); disk_seen=false; }
     // Do not overlap the initial factory expansion and file-I/O callbacks.
     if (ready || wave_tables_wait_expired()) refresh_files();
-    attach();
     const unsigned slot=shown_slot, flags=shown_flags;
     if (slot>=8 || !(flags&OP1F_SHOWN_UP) || now->page!=&op1f_card_wave) return;
     if (field_ui::active(flags)) {
+        attach(now->ms);
         drive.apply(&op1f_card_wave,slot,turns);
         apply_gestures(slot);
     }
-    if (!now->canvas) return;
+    void* canvas=now->canvas;
     field_ui::show(browser,picker);
     const bool shifted=now->shift!=0 && !picker;
-    if (shifted!=prior_shift) {
+    if (document && shifted!=prior_shift) {
         field_ui::show(drive_tab,shifted);
         field_ui::show(main_position,!shifted);
         field_ui::show(pulse_tab,shifted);
@@ -329,65 +410,56 @@ extern "C" void wave_frame(const Op1fFrame* now) {
         prior_shift=shifted;
     }
     if (picker) {
-        if (last_pick!=int(pick)) {
-            char label[40];
-            const char* name=pick<8?banks[pick]:shelf.entries[pick-8].name;
-            field_ui::text(document,"pickerName",field_pcm::display_name(name,label),332);
-            field_ui::text(document,"pickerSource",pick<8?"factory":"user / 64 frames");
-            last_pick=int(pick);
-        }
+        draw_picker(canvas);
         return;
     }
-    int values[8];
+
+    int values[8]{};
+    bool available[8];
     for (unsigned i=0; i<8; ++i) {
-        const int result=i==4 || i==7
-            ? op1f_param_get(&op1f_card_wave,0,slot,i,&values[i])
-            : op1f_param_heard(&op1f_card_wave,0,slot,i,&values[i]);
-        if (result!=0) return;
+        const bool continuous=i!=4 && i!=7;
+        available[i]=(continuous && op1f_param_heard(&op1f_card_wave,0,slot,i,&values[i])==0) ||
+                     op1f_param_get(&op1f_card_wave,0,slot,i,&values[i])==0;
     }
+    const bool motion_known=available[7] && values[7]>=0 && values[7]<5;
+    const unsigned motion=motion_known?motion_of[values[7]]:0;
+    for (unsigned axis=0;axis<4;++axis) {
+        const bool tab=shifted && axis<3;
+        const char* label=names[axis];
+        if (tab) label=shift_names[axis];
+        else if (axis==1 && motion_known) label=motion_names[motion];
+        parameter_label(canvas,axis,tab,label);
+
+        const unsigned lane=tab && axis!=0?axis+4:axis;
+        unsigned value=available[lane]?field_ui::percent(values[lane]):unavailable;
+        if (tab && axis==0) value=field_ui::percent(drive.value(slot));
+        parameter_value(canvas,axis,value);
+    }
+
     const auto* file=wave_user_bank(slot);
     const unsigned bank=unsigned(field_dsp::clamp(values[4],0,7));
-    if (document && (int(bank)!=last_bank || file!=last_file)) {
-        for (unsigned i=0;i<8;++i) field_ui::show(layers[i],!file && i==bank);
-        if (file!=last_file) {
-            field_ui::show(overview,false);
-            overview_row=0;
-        }
-        char label[40];
-        const char* name=file?requested[slot]:banks[bank];
-        field_ui::text(document,"bankName",field_pcm::display_name(name,label),294);
-        last_bank=int(bank);
-        last_file=file;
-    }
+    if (available[4] || file) draw_bank(canvas,slot,bank,file);
+    if (!canvas) return;
     // Spread file-switch work over frames. Position, Twin and PWM never
     // invalidate the neutral background, just the live coloured traces.
     update_overview(file);
-    const unsigned motion=values[7]>=0 && values[7]<5 ? motion_of[values[7]] : 0;
-    if (document && motion!=last_motion) {
-        op1f_text_set(document,label_ids[1],motion_names[motion],0,OP1F_LEFT);
-        last_motion=motion;
-    }
     const unsigned pulse=unsigned(field_dsp::unit(values[5]));
     const unsigned position=unsigned(field_dsp::unit(values[0]));
     const unsigned sweep=unsigned(field_dsp::unit(values[1]));
-    const int shown[4]={shifted?drive.value(slot):values[0],values[shifted?5:1],values[shifted?6:2],values[3]};
-    for (unsigned i=0;i<4;++i) {
-        const unsigned readout=field_ui::percent(shown[i]);
-        if (document && readout!=last_values[i] && field_ui::number(document,value_ids[i],shown[i],i<2))
-            last_values[i]=readout;
-    }
     const u32 frame=position==32767 ? edge : 30*position;
-    if (ready || file) {
+    if (available[0] && available[5] && ((ready && available[4]) || file)) {
         const auto twin=unsigned(field_dsp::unit(values[3]));
-        if(twin) draw_wave(now->canvas,twin_trace,bank,fold(frame+8*twin),pulse,red,file);
-        draw_wave(now->canvas,primary_trace,bank,frame,pulse,blue,file);
+        if (available[3] && twin) draw_wave(canvas,twin_trace,bank,fold(frame+8*twin),pulse,red,file);
+        draw_wave(canvas,primary_trace,bank,frame,pulse,blue,file);
     }
-    draw_sweep(now->canvas,frame,sweep,motion);
-    const int knee=352+((field_dsp::unit(values[2])*56)>>15);
-    const int peak=109-((field_dsp::unit(values[6])*23)>>15);
-    op1f_paint_line(now->canvas,349,109,knee,peak,1,field_ui::grey);
-    op1f_paint_line(now->canvas,knee,peak,425,132,1,field_ui::grey);
-    if (flags&OP1F_SHOWN_OFF) op1f_paint_text(now->canvas,164,103,"switched off",red,2);
+    if (available[0] && available[1] && motion_known) draw_sweep(canvas,frame,sweep,motion);
+    if (available[2] && available[6]) {
+        const int knee=352+((field_dsp::unit(values[2])*56)>>15);
+        const int peak=109-((field_dsp::unit(values[6])*23)>>15);
+        op1f_paint_line(canvas,349,109,knee,peak,1,field_ui::grey);
+        op1f_paint_line(canvas,knee,peak,425,132,1,field_ui::grey);
+    }
+    if (flags&OP1F_SHOWN_OFF) op1f_paint_text(canvas,164,103,"switched off",red,2);
     else if (requested[slot][0] && !file && !shelf.scanning && shelf.scanned)
-        op1f_paint_text(now->canvas,310,145,"bank missing",ochre,1);
+        op1f_paint_text(canvas,310,145,"bank missing",ochre,1);
 }

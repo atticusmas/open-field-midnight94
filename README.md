@@ -2,7 +2,7 @@
 
 Eight synths and eight stereo effects for **OP-1 Field OS 1.7.3+0, Open-Field 0.31, base 49 and N2**.
 
-[Download the complete Field ZIP](https://github.com/midnightops94/open-field-midnight94/releases/download/v0.15/Midnight94-v0.15-Field.zip)
+[Download the complete Field ZIP and checksums](https://github.com/midnightops94/open-field-midnight94/releases/tag/v0.15)
 
 Start with [Install and rollback](START-HERE.md). The [illustrated quick reference](docs/Midnight94-Field-Manual-v0.15.pdf) continues the landscape Turn and Click guide from v0.14. The [editable Word copy](docs/Midnight94-Field-Manual-v0.15.docx) and [Markdown source](docs/FIELD-MANUAL.md) hold the same copy. [Optic SFZ](OPTIC-SFZ.md) covers the nine included instruments, importing your own maps and the supported opcodes.
 
@@ -15,7 +15,7 @@ Start with [Install and rollback](START-HERE.md). The [illustrated quick referen
 | Plonk | [8](packs/plonk.pack) | Folded percussion oscillators, tuned ratios and a short or long spring |
 | SID | [8](packs/sid.pack) | Chip synthesis with oscillator sync, ring modulation and multimode filter |
 | Virus | [6](packs/virus.pack) | Two oscillators or three saws, with a signed Filter Env gauge and a low-pass that rings at Resonance 99 |
-| Wave | [16](packs/wave.pack) | Eight factory banks and 19 supplied WaveEdit banks, with Shift + blue Drive |
+| Wave | [17](packs/wave.pack) | Eight factory banks and 19 supplied WaveEdit banks, with Shift + blue Drive |
 
 | Effect | Pack version | Starting point |
 | --- | ---: | --- |

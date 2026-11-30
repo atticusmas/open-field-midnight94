@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+from xml.etree import ElementTree
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--sdk", required=True, type=Path)
@@ -83,6 +84,16 @@ def device_test(device):
             size=240
         audio.write_text(text)
     recipe = json.loads((source/"recipe.json").read_text())
+    pictures = pack.pictures_in(data)
+    if device == "wave" and recipe["version"] >= 17:
+        # The base parses this exact payload. A host preview can otherwise
+        # hide a broken picture instruction header by skipping to the XML.
+        payload = dict(pictures)["wave.svg"]
+        assert payload == (source/"wave.svg").read_bytes()
+        panel = ElementTree.fromstring(payload)
+        assert panel.tag == "{http://www.w3.org/2000/svg}svg"
+        anchors = {f"ppgText{i}" for i in range(8)} | {"driveLabel", "pulseLabel", "resoLabel"}
+        assert anchors <= {node.get("id") for node in panel.iter()}
     card=recipe["card"]
     ask = next(a for a in card["asks"] if a["kind"] in ("effect","engine"))
     assert [a["start"] for a in ask["params"]] == words
@@ -194,6 +205,8 @@ def device_test(device):
         if device=="virus":
             subprocess.run(cmd("virus-resonance",folder/"resonance",words),stdout=log,stderr=log,check=True)
         if device=="wave":
+            if recipe["version"]>=17:
+                subprocess.run(cmd("wave-display-retry","-",words),stdout=log,stderr=log,check=True)
             full_shelf=out/"fixtures/wave-full-shelf"
             full_shelf.mkdir(exist_ok=True)
             for source_bank in (side, root/"assets/sidecars/wave-expansion"):
@@ -252,7 +265,7 @@ def device_test(device):
                     subprocess.run(cmd(job,"-",words,side_override=split_library),stdout=log,stderr=log,check=True)
     with (folder/"ui.tsv").open("w") as log:
         subprocess.run(cmd("user",folder/"unused",words),stdout=log,stderr=log,check=True)
-    for picture, contents in pack.pictures_in(data):
+    for picture, contents in pictures:
         (folder/(picture+".packed")).write_bytes(contents)
     return device, {"params":exact,"factory_sounds":[a[0] for a in numbers.get("sounds",[])],
                     "bytes_per_instance":size,"declared_cycles":numbers["cycles"],

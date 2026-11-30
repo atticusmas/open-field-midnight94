@@ -1,6 +1,7 @@
 SYNTH peakQ30=73138176 sumPeakQ31=820379648 nonzero=688102 rail_samples=0 six voices
 SYNTH peakQ30=73498624 sumPeakQ31=813170688 nonzero=687946 rail_samples=0 six voices
 Knobs: 3% coarse, 1% Shift. Half-detents retained and stored values independent of LFO.
+Wave display: artwork retry, canvas-free text updates, stored fallback, independent values, and rejected text recovery passed
 Wave Amber Vowels: three distinct positions, peak -22.80 dBFS
 Wave Binary Steps: three distinct positions, peak -22.24 dBFS
 Wave Bronze Thread: three distinct positions, peak -23.87 dBFS

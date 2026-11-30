@@ -36,6 +36,11 @@ static std::map<std::string,bool> visibility;
 static unsigned overview_moves;
 static bool rise_arrow, fall_arrow;
 static int sweep_top, sweep_bottom;
+static bool wave_picture_unavailable, wave_bad_stand_in, check_fallback;
+static unsigned wave_picture_attempts, wave_stands;
+static int wave_heard_unavailable = -1, wave_stored_unavailable = -1;
+static const char* wave_text_unavailable;
+static std::vector<std::string> wave_fallback;
 #endif
 #ifdef DEVICE_OPTIC
 static unsigned optic_reads;
@@ -74,11 +79,17 @@ extern "C" void op1f_unmask(unsigned){}
 extern "C" unsigned op1f_ms(){return elapsed;}
 extern "C" int op1f_param_get(const Op1fCard*,unsigned,unsigned,unsigned index,int* out){
     assert(index<8);
+#ifdef DEVICE_WAVE
+    if (int(index)==wave_stored_unavailable) return OP1F_NOT_HERE;
+#endif
     *out=words[index];
     return 0;
 }
 extern "C" int op1f_param_heard(const Op1fCard*,unsigned,unsigned,unsigned index,int* out){
     assert(index<8);
+#ifdef DEVICE_WAVE
+    if (int(index)==wave_heard_unavailable) return OP1F_NOT_HERE;
+#endif
     *out=effective[index];
     return 0;
 }
@@ -147,11 +158,25 @@ extern "C" int op1f_sample_drop(const Op1fCard*,unsigned,unsigned slot) {
     return int(++drop_ticket);
 }
 extern "C" void* op1f_picture(const Op1fCard*,const char* name) {
+#ifdef DEVICE_WAVE
+    if (std::strcmp(name,"wave.svg")==0) {
+        ++wave_picture_attempts;
+        if (wave_picture_unavailable) return nullptr;
+    }
+#endif
     if(!orbit_stock_available && std::strcmp(name,"orbit_off.svg")==0) return nullptr;
     current_picture=name;
     return &current_picture;
 }
-extern "C" int op1f_page_stand_in(const Op1fCard*,unsigned,void*){return 1;}
+extern "C" int op1f_page_stand_in(const Op1fCard*,unsigned,void* document){
+#ifdef DEVICE_WAVE
+    if (document) ++wave_stands;
+    else wave_bad_stand_in=true;
+#else
+    (void)document;
+#endif
+    return 1;
+}
 extern "C" void* op1f_node(void*,const char* name) {
     return &nodes.try_emplace(name,name).first->second;
 }
@@ -173,6 +198,9 @@ extern "C" void op1f_move(void* node,const int* m) {
         static_cast<const std::string*>(node)->c_str(),m[0],m[1],m[3],m[4],m[6],m[7]);
 }
 extern "C" int op1f_text_set(void*,const char* slot,const char* text,int width,unsigned alignment) {
+#ifdef DEVICE_WAVE
+    if (wave_text_unavailable && std::strcmp(slot,wave_text_unavailable)==0) return 0;
+#endif
     if(reject_text && std::strstr(slot,"Popup"))return 0;
     text_log[slot]=text;
     if(drawing)std::printf("TEXT\t%s\t%s\t%d\t%u\n",slot,text,width,alignment);
@@ -202,21 +230,66 @@ extern "C" void op1f_paint_line(void*,int x1,int y1,int x2,int y2,int w,unsigned
 #endif
     if(drawing)std::printf("LINE\t%d\t%d\t%d\t%d\t%d\t%u\n",x1,y1,x2,y2,w,color);
 }
-extern "C" int op1f_paint_text(void*,int x,int y,const char* text,unsigned color,int scale) {
+extern "C" int op1f_paint_text(void* canvas,int x,int y,const char* text,unsigned color,int scale) {
+#ifdef DEVICE_WAVE
+    if (canvas && check_fallback) wave_fallback.emplace_back(text);
+#endif
     if(drawing)std::printf("PAINT\t%d\t%d\t%s\t%u\t%d\n",x,y,text,color,scale);
     return (int(std::strlen(text))*6-1)*scale;
 }
 
-static void frame(unsigned shift=0,unsigned disk=0) {
+static void frame(unsigned shift=0,unsigned disk=0,bool with_canvas=true) {
 #ifdef DEVICE_WAVE
     rise_arrow=fall_arrow=false;
     sweep_top=220; sweep_bottom=0;
 #endif
     elapsed+=17;
-    Op1fFrame f={sizeof(Op1fFrame),elapsed/17,elapsed,0,0,shift,0,&DEVICE_CARD,disk,&elapsed};
+    Op1fFrame f={sizeof(Op1fFrame),elapsed/17,elapsed,0,0,shift,0,&DEVICE_CARD,disk,with_canvas?&elapsed:nullptr};
     if(drawing)std::puts("TICK");
     DEVICE_FRAME(&f);
 }
+
+#ifdef DEVICE_WAVE
+static bool wave_painted(const char* text) {
+    return std::find(wave_fallback.begin(),wave_fallback.end(),text)!=wave_fallback.end();
+}
+
+static void verify_wave_display_retry() {
+    DEVICE_SHOWN(0,OP1F_SHOWN_UP);
+    check_fallback=true;
+    wave_picture_unavailable=true;
+    frame();
+    wave_picture_unavailable=false;
+    for (unsigned n=0;n<45;++n) frame();
+    assert(wave_picture_attempts==2 && wave_stands==1 && !wave_bad_stand_in);
+    assert(wave_painted("position") && wave_painted("30"));
+    assert(text_log["ppgText0"]=="position" && text_log["ppgText4"]=="30");
+
+    effective[2]=32767;
+    frame(0,0,false);
+    assert(text_log["ppgText6"]=="99");
+    words[0]=0;
+    wave_heard_unavailable=0;
+    frame();
+    assert(text_log["ppgText4"]=="00");
+    wave_stored_unavailable=0;
+    effective[2]=0;
+    frame();
+    assert(text_log["ppgText4"]=="--" && text_log["ppgText6"]=="00");
+    wave_heard_unavailable=wave_stored_unavailable=-1;
+
+    wave_text_unavailable="ppgText7";
+    effective[3]=32767;
+    wave_fallback.clear();
+    frame();
+    assert(wave_painted("99"));
+    wave_text_unavailable=nullptr;
+    wave_fallback.clear();
+    frame();
+    assert(text_log["ppgText7"]=="99" && !wave_painted("99"));
+    std::puts("Wave display: artwork retry, canvas-free text updates, stored fallback, independent values, and rejected text recovery passed");
+}
+#endif
 static void click(unsigned key) {
     Op1fInput e={sizeof(Op1fInput),OP1F_DOWN,key,0,0,0,0,1,nullptr,OP1F_KEY_THREAD};
     DEVICE_INPUT(&e);
@@ -973,6 +1046,9 @@ int main(int argc,char** argv) {
     memory_prepare();
     for(unsigned i=0;i<tape_data.size();++i)tape_data[i]=short(24000*phase(i,227.0));
     if(job=="knobs") { verify_knobs(); return 0; }
+#ifdef DEVICE_WAVE
+    if(job=="wave-display-retry") { verify_wave_display_retry(); return 0; }
+#endif
 #ifdef DEVICE_DRIVE
     if(job=="drive" || job=="drive-restart") {
         drive_fixture(bytes,channels,output_name,job=="drive-restart");

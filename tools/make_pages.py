@@ -112,8 +112,7 @@ pulsar += corners({0:65,3:103})
 pulsar.append('<g id="browser">'+''.join(panel)+'</g>')
 write("pulsar", pulsar)
 
-wave_picture = (root / "wave" / "source" / "wave.svg.make").read_bytes().split(b"\n", 3)[3]
-wave_art = ElementTree.fromstring(wave_picture)
+wave_art = ElementTree.parse(root / "wave" / "source" / "wave.svg").getroot()
 wave_labels = tuple(wave_art.find(f".//*[@id='ppgText{i}']")[0].attrib["stroke"] for i in range(4))
 
 

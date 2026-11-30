@@ -1,6 +1,6 @@
 # Midnight94 Wave library
 
-Sixteen original WaveEdit wavetables for **Wave 16** on **OP-1 Field 1.7.3+0 / Open-Field 0.31 / base 49 / N2**. Each WAV holds 64 frames of 256 mono PCM16 samples. Wave shows the bank without its file extension.
+Sixteen original WaveEdit wavetables for **Wave 17** on **OP-1 Field 1.7.3+0 / Open-Field 0.31 / base 49 / N2**. Each WAV holds 64 frames of 256 mono PCM16 samples. Wave shows the bank without its file extension.
 
 ## Install and play
 

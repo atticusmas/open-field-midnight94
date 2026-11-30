@@ -1,4 +1,6 @@
-# Wave 16
+# Wave 17
+
+Wave 17 repairs the parameter display. It loads the panel as SVG and keeps the readouts available if the artwork is temporarily unavailable.
 
 Eight original factory banks with a six-destination LFO interface. Blue Position, ochre Sweep, gray Cutoff and red Twin make up the main page. Shift gives blue Drive, ochre Pulse and gray Resonance. Ochre click changes the displayed label and motion between Fall, Rise and Cycle. Turn ochre to set the amount. Drive saturates each voice after the resonant low-pass and is kept with the sound.
 
