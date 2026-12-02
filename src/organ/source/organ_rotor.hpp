@@ -24,13 +24,21 @@ uint32_t phase();
 // 88.2 kHz output frames, as in the approved dry voice paired-sample render.
 Cursor begin_block(Lane& lane);
 
-inline int32_t to_q31(int32_t value) {
+__attribute__((always_inline)) inline int32_t to_q31(int32_t value) {
+#if defined(__bfin__) || defined(__BFIN__)
+    // A saturating shift: value * 16384 where it fits, INT32_MAX above
+    // 131071 and INT32_MIN below -131072, without a branch.
+    int32_t result;
+    asm("%0 = %1 << 14 (S);" : "=d"(result) : "d"(value));
+    return result;
+#else
     if (value > 131071) return INT32_MAX;
     if (value < -131072) return INT32_MIN;
     return value * 16384;
+#endif
 }
 
-inline void stereo_pair(Lane& lane, Cursor& rotor, int32_t mono_q31, int& left, int& right) {
+__attribute__((always_inline)) inline void stereo_pair(Lane& lane, Cursor& rotor, int32_t mono_q31, int& left, int& right) {
     const int32_t input = mono_q31 >> 14;
     // A one-pole crossover at about 690 Hz at the paired-sample rate.
     lane.bass += ((input - lane.bass) * 3) >> 5;

@@ -126,34 +126,58 @@ inline int dual_wave(const int16_t* a,const int16_t* b,unsigned index,int f,int 
 #endif
 }
 
+// One drawbar group added into out[0..63]: its gain a sample in gain_of[] (Q15).
+#if defined(__bfin__) || defined(__BFIN__)
+// group_dual.s: the interpolated group's loop by hand (the compiled one spilled).
+extern "C" void organ_group_dual(int* scratch,const int16_t* a,const int16_t* b,int band,const int* gain,int step);
+extern "C" void organ_group_single(int* scratch,const int16_t* a,const int* gain,int step);
+#endif
+template<bool dual> inline void group_sum(const int16_t* __restrict a,const int16_t* __restrict b,int band,
+                                          const int* __restrict gain_of,int gain,int* __restrict scratch) {
+#if defined(__bfin__) || defined(__BFIN__)
+    if(dual){
+        if(gain_of)organ_group_dual(scratch,a,b,band,gain_of,4);
+        else organ_group_dual(scratch,a,b,band,&gain,0);
+    } else {
+        if(gain_of)organ_group_single(scratch,a,gain_of,4);
+        else organ_group_single(scratch,a,&gain,0);
+    }
+    return;
+#endif
+    const int* __restrict index_of=scratch+64;
+    const int* __restrict fraction_of=scratch+128;
+    for(unsigned i=0;i<64;++i){
+        const unsigned index=unsigned(index_of[i]);
+        const int fraction=fraction_of[i],sign=fraction>>16;
+        const int g=gain_of?gain_of[i]:gain;
+        if(dual) scratch[i]+=product_q15(dual_wave(a,b,index,fraction,sign,band),g);
+        else scratch[i]+=(lookup(a,index,fraction,sign)*g)>>7;
+    }
+}
 template<bool dual,bool fading> inline void group(Voice& __restrict v,unsigned number,int* __restrict scratch) {
     auto& g=v.groups[number];
     const int target=g.target;
     int weight=g.weight;
-    const auto* a=g.a;
-    const auto* b=g.b;
-    const int band=g.fraction;
+    if(!fading && weight==target){
+        // A settled drawbar: the ease below leaves the weight exactly where it
+        // is (a zero difference steps by zero), so its gain is one constant.
+        group_sum<dual>(g.a,g.b,g.fraction,nullptr,weight>>8,scratch);
+        return;
+    }
+    // A moving drawbar: its 64 gains first, then the same sum. Weights stay
+    // in [0, one], where weight - ceil(weight*98/32768) is exactly
+    // product_q15(weight,32670) (checked for every weight up to 2^25).
+    int gain_of[64];
     for(unsigned i=0;i<64;++i){
         if(fading) {
-            weight=product_q15(weight,32670);
+            weight-=(weight*98+32767)>>15;
         } else {
             const int d=target-weight;
-#if defined(__bfin__) || defined(__BFIN__)
-            int change=d;
-            asm("%0 *= %1;" : "+d"(change) : "d"(98) : "ASTAT");
-            weight+=(change>>15)+int(unsigned(d-1)<334u);
-#else
             weight+=((d*98)>>15)+int(unsigned(d-1)<334u);
-#endif
         }
-        const unsigned index=unsigned(scratch[64+i]);
-        const int fraction=scratch[128+i],sign=fraction>>16;
-        if(dual){
-            scratch[i]+=product_q15(dual_wave(a,b,index,fraction,sign,band),weight>>8);
-        } else {
-            scratch[i]+=(lookup(a,index,fraction,sign)*(weight>>8))>>7;
-        }
+        gain_of[i]=weight>>8;
     }
+    group_sum<dual>(g.a,g.b,g.fraction,gain_of,0,scratch);
     g.weight=weight;
 }
 
@@ -165,6 +189,39 @@ inline int ease33(int x,int target){
     const int d=target-x;
     return x+((d*33)>>15)+int(unsigned(d-1)<992u);
 }
+// 64 samples of a decay that nothing hears (zero stays zero).
+template<unsigned amount> inline int decay_block(int x){
+    for(unsigned i=0;i<64;++i)x=decay_positive<amount>(x);
+    return x;
+}
+// The continuous percussion with its Perc settled: 64 samples added to out.
+// A level that reaches zero adds exactly zero from then on.
+template<unsigned amount,unsigned partial> inline int percussion_sum(int* __restrict out,const unsigned* __restrict phase_of,int level,int perc){
+    for(unsigned i=0;i<64;++i){
+        out[i]+=product_q15(product_q15(product_q15(level,perc),6554),organ_fixed::sine(phase_of[i]*partial));
+        level=decay_positive<amount>(level);
+    }
+    return level;
+}
+// One keyed partial: its gain, the attack of its first `attack` samples, and its decay.
+template<unsigned amount,unsigned partial,unsigned attack,int slope> inline int keyed_sum(int* __restrict out,const unsigned* __restrict phase_of,int level,int gain,unsigned age0){
+    for(unsigned i=0;i<64;++i){
+        if(level){
+            int amp=product_q15(level,gain);
+            const unsigned age=age0+i;
+            if(age<attack)amp=product_q15(amp,int(age*slope));
+            out[i]+=product_q15(amp,organ_fixed::sine(phase_of[i]*partial));
+        }
+        level=decay_positive<amount>(level);
+    }
+    return level;
+}
+// The voice's dry signal for one block. On return out[192..255] holds the 64
+// dry samples (Q31, before the drive and the cabinet); out[0..191] is scratch.
+// The voice's state is read into locals and stored once: the stores into out
+// could otherwise alias it, which kept every word in memory in each sample.
+// A part whose state has settled (every ease at its goal, every decay at zero)
+// runs a shorter loop that gives exactly the same numbers.
 inline bool render(Voice& __restrict v,int* __restrict out,unsigned step,const organ::Controls& __restrict c,
                    const int16_t* rows) {
     if(!out) return false;
@@ -182,61 +239,110 @@ inline bool render(Voice& __restrict v,int* __restrict out,unsigned step,const o
     const bool low_on=keyed && percussion!=21845 && step<0x1e000000u;
     const bool high_on=keyed && percussion!=10922 && step<0x14000000u;
     const int low_gain=percussion==32767?2949:4915,high_gain=percussion==32767?3277:5243;
-    for(unsigned i=0;i<64;++i){
-        const unsigned p=v.phase;
-        const int sign=int(p)>>31;
-        const unsigned folded=(p^unsigned(sign))-unsigned(sign);
-        // Exact half-cycle falls back to the zero at the start of every row.
-        out[64+i]=int((folded>>22)&511u);
-        out[128+i]=int(((folded>>7)&32767u) | (unsigned(sign)<<16));
-        out[192+i]=int(p);
-        v.vibe_smooth=ease33(v.vibe_smooth,vibe_goal);
-        const int vibe=v.vibe_smooth>>8;
-        if(vibe){
-            const int depth=product_q15(product_q15(20972,organ_fixed::sine(v.vibrato)),vibe);
-            v.phase+=step+unsigned(product_q15(int(step),depth)>>8);
-        } else v.phase+=step;
-        v.vibrato+=518975u;
-    }
-    for(unsigned i=0;i<64;++i){
-        const unsigned p=unsigned(out[192+i]);
-        v.grit_smooth=ease33(v.grit_smooth,grit_goal);
-        const int grit=v.grit_smooth>>8;
-        const int hd=v.harmonic_target-v.harmonic;
-        const int hs=product_q15(hd,98);
-        v.harmonic+=hs+int(unsigned(hd-1)<334u);
-        int sum=0;
-        if(v.click) {
-            v.seed=v.seed*1664525u+1013904223u;
-            sum=product_q15(product_q15(product_q15(v.click,grit),model==0?2949:1802),int(v.seed>>16)-32768);
-            v.click=decay_positive<819>(v.click);
+    int* __restrict index_of=out+64;
+    int* __restrict fraction_of=out+128;
+    unsigned* __restrict phase_of=reinterpret_cast<unsigned*>(out+192);
+    {
+        unsigned phase=v.phase,vibrato=v.vibrato;
+        int vibe_smooth=v.vibe_smooth;
+        if(vibe_smooth==vibe_goal && !(vibe_smooth>>8)){
+            // Vibrato settled at zero depth: a fixed step.
+            for(unsigned i=0;i<64;++i){
+                const unsigned p=phase;
+                const int sign=int(p)>>31;
+                const unsigned folded=(p^unsigned(sign))-unsigned(sign);
+                index_of[i]=int((folded>>22)&511u);
+                fraction_of[i]=int(((folded>>7)&32767u) | (unsigned(sign)<<16));
+                phase_of[i]=p;
+                phase+=step;
+            }
+            vibrato+=518975u*64u;
+        } else {
+            for(unsigned i=0;i<64;++i){
+                const unsigned p=phase;
+                const int sign=int(p)>>31;
+                const unsigned folded=(p^unsigned(sign))-unsigned(sign);
+                // Exact half-cycle falls back to the zero at the start of every row.
+                index_of[i]=int((folded>>22)&511u);
+                fraction_of[i]=int(((folded>>7)&32767u) | (unsigned(sign)<<16));
+                phase_of[i]=p;
+                vibe_smooth=ease33(vibe_smooth,vibe_goal);
+                const int vibe=vibe_smooth>>8;
+                if(vibe){
+                    const int depth=product_q15(product_q15(20972,organ_fixed::sine(vibrato)),vibe);
+                    phase+=step+unsigned(product_q15(int(step),depth)>>8);
+                } else phase+=step;
+                vibrato+=518975u;
+            }
         }
-        if(v.harmonic && grit)sum+=product_q15(product_q15(product_q15(v.harmonic,grit),590),organ_fixed::sine(p*7u));
-        out[i]=sum;
+        v.phase=phase;v.vibrato=vibrato;v.vibe_smooth=vibe_smooth;
     }
-    for(unsigned i=0;i<64;++i){
-        const unsigned p=unsigned(out[192+i]);
-        v.perc_smooth=ease33(v.perc_smooth,perc_goal);
-        const int perc=keyed?0:v.perc_smooth>>8;
-        const unsigned harmonic=perc<16384?4:6;
-        int sum=0;
-        if(perc && v.percussion && step<(harmonic==4?0x1e000000u:0x14000000u))
-            sum+=product_q15(product_q15(product_q15(v.percussion,perc),6554),organ_fixed::sine(p*harmonic));
-        v.percussion=perc<16384?decay_positive<6>(v.percussion):decay_positive<11>(v.percussion);
-        const unsigned age=v.age+i;
-        if(low_on && v.low){
-            int amp=product_q15(v.low,low_gain);
-            if(age<256)amp=product_q15(amp,int(age*128));
-            sum+=product_q15(amp,organ_fixed::sine(p*4u));
+    {
+        // The key click and the grit's seventh harmonic.
+        int grit_smooth=v.grit_smooth,harmonic=v.harmonic,click=v.click;
+        unsigned seed=v.seed;
+        const int harmonic_target=v.harmonic_target;
+        if(!click && grit_smooth==grit_goal && harmonic==harmonic_target){
+            // Settled: only the harmonic can sound, at a fixed level.
+            const int grit=grit_smooth>>8;
+            if(harmonic && grit){
+                const int level=product_q15(product_q15(harmonic,grit),590);
+                for(unsigned i=0;i<64;++i)out[i]=product_q15(level,organ_fixed::sine(phase_of[i]*7u));
+            } else {
+                // Volatile, so that the compiler does not call memset.
+                volatile int* cleared=out;
+                for(unsigned i=0;i<64;++i)cleared[i]=0;
+            }
+        } else {
+            const int click_gain=model==0?2949:1802;
+            for(unsigned i=0;i<64;++i){
+                grit_smooth=ease33(grit_smooth,grit_goal);
+                const int grit=grit_smooth>>8;
+                const int hd=harmonic_target-harmonic;
+                const int hs=product_q15(hd,98);
+                harmonic+=hs+int(unsigned(hd-1)<334u);
+                int sum=0;
+                if(click) {
+                    seed=seed*1664525u+1013904223u;
+                    sum=product_q15(product_q15(product_q15(click,grit),click_gain),int(seed>>16)-32768);
+                    click=decay_positive<819>(click);
+                }
+                if(harmonic && grit)sum+=product_q15(product_q15(product_q15(harmonic,grit),590),organ_fixed::sine(phase_of[i]*7u));
+                out[i]=sum;
+            }
         }
-        if(high_on && v.high){
-            int amp=product_q15(v.high,high_gain);
-            if(age<64)amp=product_q15(amp,int(age*512));
-            sum+=product_q15(amp,organ_fixed::sine(p*6u));
-        }
-        v.low=decay_positive<6>(v.low);v.high=decay_positive<11>(v.high);
-        out[i]+=sum;
+        v.grit_smooth=grit_smooth;v.harmonic=harmonic;v.click=click;v.seed=seed;
     }
+    {
+        // The continuous percussion (Perc away from its three click positions).
+        int perc_smooth=v.perc_smooth,level=v.percussion;
+        if(perc_smooth==perc_goal){
+            const int perc=keyed?0:perc_smooth>>8;
+            if(!level){
+                // Decayed to zero: it stays there.
+            } else if(perc<16384){
+                if(perc && step<0x1e000000u)level=percussion_sum<6,4>(out,phase_of,level,perc);
+                else level=decay_block<6>(level);
+            } else {
+                if(step<0x14000000u)level=percussion_sum<11,6>(out,phase_of,level,perc);
+                else level=decay_block<11>(level);
+            }
+        } else {
+            for(unsigned i=0;i<64;++i){
+                const unsigned p=phase_of[i];
+                perc_smooth=ease33(perc_smooth,perc_goal);
+                const int perc=keyed?0:perc_smooth>>8;
+                const unsigned partial=perc<16384?4:6;
+                if(perc && level && step<(partial==4?0x1e000000u:0x14000000u))
+                    out[i]+=product_q15(product_q15(product_q15(level,perc),6554),organ_fixed::sine(p*partial));
+                level=perc<16384?decay_positive<6>(level):decay_positive<11>(level);
+            }
+        }
+        v.perc_smooth=perc_smooth;v.percussion=level;
+    }
+    // The keyed percussion's two partials, each decaying from the note's start.
+    if(v.low)v.low=low_on?keyed_sum<6,4,256,128>(out,phase_of,v.low,low_gain,v.age):decay_block<6>(v.low);
+    if(v.high)v.high=high_on?keyed_sum<11,6,64,512>(out,phase_of,v.high,high_gain,v.age):decay_block<11>(v.high);
     if(v.age<256)v.age+=64;
     for(unsigned j=0;j<18;++j)if(v.groups[j].weight || v.groups[j].target){
         const auto& g=v.groups[j];
@@ -264,10 +370,8 @@ inline bool render(Voice& __restrict v,int* __restrict out,unsigned step,const o
             else group<false,false>(v,j,out);
         }
     }
-    for(int i=63;i>=0;--i){
-        const int sample=organ_fixed::clamp(product_q15(out[i],5243),-one,one-1)*256;
-        out[4*i]=out[4*i+1]=out[4*i+2]=out[4*i+3]=sample;
-    }
+    for(unsigned i=0;i<64;++i)
+        out[192+i]=organ_fixed::clamp(product_q15(out[i],5243),-one,one-1)*256;
     return true;
 }
 }

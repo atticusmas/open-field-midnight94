@@ -31,7 +31,7 @@ inline Plan prepare(unsigned raw) {
     }
 }
 
-inline int saturate(int x) {
+__attribute__((always_inline)) inline int saturate(int x) {
     const unsigned magnitude = unsigned(x < 0 ? -x : x);
     if (magnitude >= 8u * organ_fixed::one)
         return x < 0 ? -organ_fixed::saturation[256] : organ_fixed::saturation[256];
@@ -41,7 +41,7 @@ inline int saturate(int x) {
     return x < 0 ? -y : y;
 }
 
-inline int apply(const Plan& plan, int mono_q31) {
+__attribute__((always_inline)) inline int apply(const Plan& plan, int mono_q31) {
     // The complete Drive transfers are preserved at steady settings, here
     // applied to a single voice. Tone is represented in signed Q23 below.
     if (plan.curve == Curve::off) return mono_q31;

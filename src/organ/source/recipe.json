@@ -1,7 +1,7 @@
 {
   "about": "Organ drawbar synth with four generator models and a shared rotor clock.",
   "name": "organ",
-  "version": 7,
+  "version": 8,
   "interface": 1,
   "build": "organ",
   "sources": [
@@ -10,6 +10,7 @@
     "organ/page.cpp",
     "organ/waves.cpp",
     "organ/waves.s",
+    "organ/group_dual.s",
     "organ/organ_card.s",
     "organ/organ_pictures.s"
   ],
@@ -61,7 +62,7 @@
         "kind": "stage",
         "name": "organ_clock",
         "point": "master_out",
-        "cycles": 2000,
+        "cycles": 16000,
         "listens": false,
         "memory": null,
         "process": "organ_rotor_tick"
